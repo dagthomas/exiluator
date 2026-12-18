@@ -1,9 +1,9 @@
 //! What the listings say an item is worth. Every asking price is turned into divines at
 //! the exchange's current rates, so listings in different currencies count together.
-//! Listings that look like price fixing are set aside (far below the rest, or cheap and
-//! still unsold after days), then the cheapest and dearest tenth of what is left; the
-//! estimate is the middle of the rest, with fresh listings counting for more than old ones,
-//! which have stayed up because they are too dear.
+//! Every listing counts: the estimate is the middle of them all, with fresh listings counting
+//! for more than old ones, which have stayed up because they are too dear. Listings that look
+//! like price fixing (far below the rest, or cheap and still unsold after days) are marked so
+//! the user is warned, but they still count: the middle barely moves for a few of them.
 
 use crate::trade::{Listing, Rates, Results};
 
@@ -11,11 +11,9 @@ use crate::trade::{Listing, Rates, Results};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Fate {
     Kept,
-    /// The cheapest or dearest tenth.
-    Trimmed,
-    /// Far below what the rest ask: a mistake, or bait.
+    /// Counted, but far below what the rest ask: a mistake, or bait.
     Outlier,
-    /// Cheap and still unsold after days: what price fixers' bait looks like.
+    /// Counted, but cheap and still unsold after days: what price fixers' bait looks like.
     Fixer,
     /// No price, or one in a currency without a rate.
     Unpriced,
@@ -36,14 +34,14 @@ pub struct Appraisal {
     pub unit: String,
     /// Every priced listing, cheapest first.
     pub samples: Vec<Sample>,
-    /// The middle of the kept listings, fresh ones weighing more.
+    /// The middle of the counted listings, fresh ones weighing more.
     pub estimate: f64,
     /// What to list it at to sell soon: a little under the estimate.
     pub sell: f64,
     pub low: f64,
     pub high: f64,
+    /// The listings with a price the estimate could use, marked ones included.
     pub kept: usize,
-    pub trimmed: usize,
     pub fixers: usize,
     pub outliers: usize,
     pub confidence: &'static str,
@@ -121,8 +119,8 @@ impl Appraisal {
         let middle = median(&values);
 
         let mut fates = vec![Fate::Kept; priced.len()];
-        // Bait: far under the middle, or cheap and unsold for days. Only from the cheap end,
-        // and never so many that nothing is left.
+        // Likely bait, to warn about: far under the middle, or cheap and unsold for days.
+        // Only from the cheap end.
         for (n, &(_, value, age)) in priced.iter().enumerate().take(priced.len() / 2) {
             if value < middle * 0.75 && age.is_some_and(|a| a > FIXER_AGE) {
                 fates[n] = Fate::Fixer;
@@ -130,23 +128,12 @@ impl Appraisal {
                 fates[n] = Fate::Outlier;
             }
         }
-        // Then the cheapest and dearest tenth of what is left.
-        let rest: Vec<usize> = (0..priced.len()).filter(|&n| fates[n] == Fate::Kept).collect();
-        let cut = if rest.len() >= 5 { (rest.len() as f64 * 0.1).round() as usize } else { 0 };
-        for &n in rest.iter().take(cut).chain(rest.iter().rev().take(cut)) {
-            fates[n] = Fate::Trimmed;
-        }
-
-        let kept: Vec<(f64, f64)> = priced
-            .iter()
-            .zip(&fates)
-            .filter(|(_, f)| **f == Fate::Kept)
-            .map(|(p, _)| (p.1, weight(p.2)))
-            .collect();
+        // Every priced listing counts, the marked ones too.
+        let kept: Vec<(f64, f64)> = priced.iter().map(|p| (p.1, weight(p.2))).collect();
         let estimate = weighted_median(&kept);
         let low = kept.first().map_or(estimate, |k| k.0);
         let high = kept.last().map_or(estimate, |k| k.0);
-        // The middle half of what was kept: how much the market agrees.
+        // The middle half: how much the market agrees.
         let (q1, q3) = (kept[kept.len() / 4].0, kept[(kept.len() * 3) / 4].0);
         let spread = if q1 > 0. { q3 / q1 } else { f64::INFINITY };
         let confidence = match kept.len() {
@@ -178,7 +165,6 @@ impl Appraisal {
             low: low * scale,
             high: high * scale,
             kept: kept.len(),
-            trimmed: count(Fate::Trimmed),
             fixers: count(Fate::Fixer),
             outliers: count(Fate::Outlier),
             confidence,
@@ -212,32 +198,36 @@ mod tests {
 
     #[test]
     fn mixed_currencies_count_together() {
-        // 5 exalted is far under 2–5 chaos (60–150 exalted): it is bait, not the price.
+        // 5 exalted is far under 2–5 chaos (60–150 exalted): marked as bait, and still counted.
         let mut listings = vec![listing(5., "exalted", 60)];
         listings.extend([2., 2., 3., 3., 3., 3., 4., 5., 5.].map(|c| listing(c, "chaos", 600)));
         let a = Appraisal::from_listings(&listings, Some(&rates())).unwrap();
         assert_eq!(a.unit, "chaos");
         assert_eq!(a.fate(0), Fate::Outlier);
+        assert_eq!(a.kept, 10);
         assert!((a.estimate - 3.).abs() < 1e-9, "{}", a.estimate);
     }
 
     #[test]
-    fn the_cheapest_and_dearest_tenth_are_trimmed() {
+    fn nothing_is_trimmed() {
         let listings: Vec<Listing> = (1..=20).map(|n| listing(10. + n as f64, "divine", 60)).collect();
         let a = Appraisal::from_listings(&listings, Some(&rates())).unwrap();
-        assert_eq!(a.trimmed, 4);
+        assert_eq!(a.kept, 20);
         assert_eq!(a.fixers, 0);
-        assert_eq!(a.low, 13.);
-        assert_eq!(a.high, 28.);
+        assert_eq!(a.low, 11.);
+        assert_eq!(a.high, 30.);
         assert_eq!(a.unit, "divine");
     }
 
     #[test]
-    fn old_cheap_listings_are_bait() {
+    fn old_cheap_listings_are_marked_as_bait_but_counted() {
         let mut listings = vec![listing(6., "divine", 5 * 86_400)];
         listings.extend((0..9).map(|_| listing(10., "divine", 600)));
         let a = Appraisal::from_listings(&listings, Some(&rates())).unwrap();
         assert_eq!(a.fate(0), Fate::Fixer);
+        assert_eq!(a.fixers, 1);
+        assert_eq!(a.kept, 10);
+        assert_eq!(a.low, 6.);
         assert_eq!(a.estimate, 10.);
         assert!(a.sell < a.estimate);
     }

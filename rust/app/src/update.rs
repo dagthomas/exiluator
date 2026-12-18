@@ -57,8 +57,17 @@ fn this_build() -> u32 {
     BUILD.trim().parse().unwrap_or(0)
 }
 
+/// Whether this copy was installed from the Microsoft Store (an MSIX package). The Store updates
+/// those, and their folder under `WindowsApps` is read-only.
+pub fn from_store() -> bool {
+    std::env::current_exe().is_ok_and(|exe| {
+        exe.components()
+            .any(|c| c.as_os_str().eq_ignore_ascii_case("WindowsApps"))
+    })
+}
+
 fn check_url() -> Option<String> {
-    if std::env::var("POEPRICECHECK_UPDATE").is_ok_and(|v| v == "off") {
+    if std::env::var("POEPRICECHECK_UPDATE").is_ok_and(|v| v == "off") || from_store() {
         return None;
     }
     match std::env::var("POEPRICECHECK_UPDATE_URL") {

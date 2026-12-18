@@ -412,16 +412,13 @@ impl PriceWindow {
         let target = a.estimate;
         let money = currency_color(&a.unit);
         let short = currency_short(&a.unit);
-        // What went into the figure, and what was left out.
-        let mut basis = format!("MIDDLE OF {}", a.kept);
-        if a.trimmed > 0 {
-            basis.push_str(&format!(" · {} TRIMMED", a.trimmed));
-        }
-        if a.outliers > 0 {
-            basis.push_str(&format!(" · {} OUTLIER{}", a.outliers, if a.outliers == 1 { "" } else { "S" }));
-        }
-        let fixers = (a.fixers > 0).then(|| {
-            mono(format!("· {} FIXER{}?", a.fixers, if a.fixers == 1 { "" } else { "S" })).text_color(c(WARN))
+        // What went into the figure: every listing, and a warning when some look like bait.
+        let basis = format!("MIDDLE OF ALL {}", a.kept);
+        let suspect = a.fixers + a.outliers;
+        let fixers = (suspect > 0).then(|| {
+            let what = if suspect == 1 { "1 LOOKS".to_owned() } else { format!("{suspect} LOOK") };
+            mono(format!("CAREFUL: {what} LIKE PRICE-FIXING BAIT, CHECK THE CHEAPEST BEFORE YOU TRUST IT"))
+                .text_color(c(WARN))
         });
 
         // The big number, its currency, and what it is.
@@ -449,7 +446,7 @@ impl PriceWindow {
                     )
                     .child(serif(currency_name(&a.unit), 28.).text_color(c(money)).pb(px(6.))),
             )
-            .child(div().flex().gap(px(6.)).child(mono(basis)).children(fixers));
+            .child(div().flex().flex_col().gap(px(2.)).child(mono(basis)).children(fixers));
 
         // Lowest, median, highest, and how far to trust them.
         let line = |label: &str, value: f64, color: u32| {
@@ -657,26 +654,27 @@ fn guide(total: u64) -> Option<Div> {
 }
 
 /// One bar per asking price, in one currency: what counts muted, its cheapest lime, the
-/// one nearest the estimate violet, trimmed ones faint, likely bait in warning red.
+/// one nearest the estimate violet, likely bait in warning red or amber (counted all the same).
 fn ladder(a: &Appraisal, answer: usize) -> impl IntoElement {
     const HEIGHT: f32 = 30.;
     let top = a.samples.last().map_or(1., |s| s.value).max(f64::MIN_POSITIVE);
     let first_kept = a.samples.iter().position(|s| s.fate == Fate::Kept);
+    let counted = |f: Fate| f != Fate::Unpriced;
     let nearest = a
         .samples
         .iter()
         .enumerate()
-        .filter(|(_, s)| s.fate == Fate::Kept)
+        .filter(|(_, s)| counted(s.fate))
         .min_by(|x, y| (x.1.value - a.estimate).abs().total_cmp(&(y.1.value - a.estimate).abs()))
         .map(|(i, _)| i);
     let mut bars = div().flex().items_end().gap(px(3.)).h(px(HEIGHT)).mt(px(8.));
     for (i, sample) in a.samples.iter().enumerate() {
         let height = 4. + (HEIGHT - 4.) * (sample.value / top) as f32;
         let color = match sample.fate {
+            Fate::Unpriced => LINE,
+            _ if Some(i) == nearest => VIOLET,
             Fate::Fixer => WARN,
             Fate::Outlier => AMBER,
-            Fate::Trimmed | Fate::Unpriced => LINE,
-            Fate::Kept if Some(i) == nearest => VIOLET,
             Fate::Kept if Some(i) == first_kept => LIME,
             Fate::Kept => MUTED,
         };
@@ -710,7 +708,6 @@ fn ladder(a: &Appraisal, answer: usize) -> impl IntoElement {
                     .flex()
                     .gap(px(10.))
                     .child(legend(LIME, "COUNTED"))
-                    .child(legend(LINE, "TRIMMED"))
                     .child(legend(AMBER, "OUTLIER"))
                     .child(legend(WARN, "FIXER?")),
             )
@@ -750,11 +747,10 @@ fn row(
     let mark = match fate {
         Fate::Fixer => Some(mono("FIXER?").text_size(px(8.5)).text_color(c(WARN))),
         Fate::Outlier => Some(mono("OUTLIER").text_size(px(8.5)).text_color(c(AMBER))),
-        Fate::Trimmed => Some(mono("TRIMMED").text_size(px(8.5)).text_color(c(MUTED))),
         Fate::Unpriced if money.is_some() => Some(mono("NO RATE").text_size(px(8.5)).text_color(c(MUTED))),
         _ => None,
     };
-    let counted = fate == Fate::Kept;
+    let counted = fate != Fate::Unpriced;
     let dim = |text: String| mono(text).group_hover("listing", |s| s.text_color(hsla(TEXT)));
     div()
         .id(("listing", i))
