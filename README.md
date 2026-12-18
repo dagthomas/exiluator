@@ -70,6 +70,11 @@ release, and how the site is deployed.
   endorsed by Grinding Gear Games.
 - Fonts: Archivo Black, Instrument Serif and Space Mono (SIL Open Font License).
 
+## Privacy
+
+No accounts, analytics or tracking: see the [privacy policy](https://poe.dagthom.as/privacy.html)
+([source](rust/craft-web/web/privacy.html)).
+
 ## License
 
 MIT, as the projects it comes from: see [LICENSE](LICENSE).
