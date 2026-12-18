@@ -1,6 +1,14 @@
 <template>
   <div class="flex max-w-md flex-col gap-4 p-2">
     <div class="flex">
+      <label class="flex-1">{{ t("item.craft_check") }}</label>
+      <hotkey-input v-model="craftCheckKey" class="w-48" />
+    </div>
+    <div class="flex">
+      <label class="flex-1">{{ t("item.web_craft_check") }}</label>
+      <hotkey-input v-model="webCraftKey" class="w-48" />
+    </div>
+    <div class="flex">
       <label class="flex-1">{{ t("item.open_on_wiki") }}</label>
       <hotkey-input v-model="wikiKey" class="w-48" />
     </div>
@@ -59,6 +67,14 @@ const wikiKey = configModelValue(
 const poedbKey = configModelValue(
   () => findWidget<ItemCheckWidget>("item-check", props.config)!,
   "poedbKey",
+);
+const craftCheckKey = configModelValue(
+  () => findWidget<ItemCheckWidget>("item-check", props.config)!,
+  "craftCheckKey",
+);
+const webCraftKey = configModelValue(
+  () => findWidget<ItemCheckWidget>("item-check", props.config)!,
+  "webCraftKey",
 );
 const craftOfExileKey = configModelValue(
   () => findWidget<ItemCheckWidget>("item-check", props.config)!,

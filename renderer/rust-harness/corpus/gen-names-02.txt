@@ -1,0 +1,9 @@
+Item Class: Two Hand Swords
+Rarity: Magic
+Heavy Keen Greatsword
+--------
+Physical Damage: 60-120
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.25
+--------
+Item Level: 71

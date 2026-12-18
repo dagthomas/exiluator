@@ -1,0 +1,13 @@
+Item Class: Bucklers
+Rarity: Magic
+Leather Buckler of Warding
+--------
+Block chance: 20%
+Evasion Rating: 22
+--------
+Item Level: 6
+--------
+Grants Skill: Parry
+--------
+{ Suffix Modifier "of Warding" (Tier: 1) }
+4(3-5)% reduced Block chance

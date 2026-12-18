@@ -1,0 +1,14 @@
+Item Class: Waystones
+Rarity: Magic
+Burning Waystone (Tier 10) of Penetration
+--------
+Revives Available: 3 (augmented)
+Magic Monsters: +15% (augmented)
+Waystone Drop Chance: +25% (augmented)
+--------
+Item Level: 75
+--------
+{ Prefix Modifier "Burning" (Tier: 1) }
+Monsters deal 21(20-29)% of Damage as Extra Fire
+{ Suffix Modifier "of Penetration" (Tier: 1) }
+Monster Damage Penetrates 15(12-18)% Elemental Resistances

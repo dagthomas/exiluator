@@ -1,0 +1,13 @@
+Item Class: Tablet
+Rarity: Unique
+Freedom of Faith
+Ritual Tablet
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+Adds Ritual Altars to a Map
+3 uses remaining
+--------
+{ Unique Modifier }
+35(30-40)% increased Rarity of Items found in Map

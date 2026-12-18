@@ -1,0 +1,15 @@
+Item Class: Amulets
+Rarity: Rare
+Phoenix Idol
+Lunar Amulet
+--------
+Item Level: 50
+--------
+Allocates Nonexistent Passive (enchant)
++10% to Fire Resistance (enchant)
+--------
+{ Implicit Modifier — Defences }
++25(20-30) to maximum Energy Shield
+--------
+{ Prefix Modifier "Enduring" (Tier: 1) — Mana }
+6(4-6)% of Damage is taken from Mana before Life

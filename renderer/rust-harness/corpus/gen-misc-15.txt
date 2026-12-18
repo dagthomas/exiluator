@@ -1,0 +1,19 @@
+Item Class: Body Armours
+Rarity: Rare
+Dragon Shell
+Vaal Cuirass
+--------
+Quality: +20% (augmented)
+Armour: 1423 (augmented)
+--------
+Sockets: S S
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Impenetrable" (Tier: 1) — Defences }
+98(92-100)% increased Armour
+{ Prefix Modifier "Thickened" (Tier: 6) — Defences }
++70(64-85) to Armour
+{ Prefix Modifier "Champion's" (Tier: 4) — Life, Defences }
+39(33-38)% increased Armour
++29(27-34) to maximum Life

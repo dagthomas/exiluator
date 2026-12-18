@@ -1,0 +1,11 @@
+Item Class: One Hand Maces
+Rarity: Magic
+Wooden Club
+--------
+Physical Damage: 6-10
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.45
+--------
+Item Level: 1
+--------
+Unidentified

@@ -1,0 +1,7 @@
+Item Class: Wombgifts
+Rarity: Currency
+Ornate Wombgift
+--------
+Stack Size: 1/1
+--------
+Item Level: 79

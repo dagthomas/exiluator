@@ -87,6 +87,14 @@ const hotkeys = computed<HotkeySchema[]>(() => {
       config: _configModelValue(itemCheckWidget, "hotkey"),
     },
     {
+      translationKey: "item.craft_check",
+      config: _configModelValue(itemCheckWidget, "craftCheckKey"),
+    },
+    {
+      translationKey: "item.web_craft_check",
+      config: _configModelValue(itemCheckWidget, "webCraftKey"),
+    },
+    {
       translationKey: "settings.delve_grid",
       config: _configModelValue(delveGridWidget, "toggleKey"),
     },

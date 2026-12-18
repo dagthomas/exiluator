@@ -1,0 +1,10 @@
+Item Class: Tablet
+Rarity: Rare
+Sorrow Slab
+Ritual Precursor Tablet
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+Adds Ritual Altars to a Map
+4 uses remaining

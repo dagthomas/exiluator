@@ -1,0 +1,13 @@
+Item Class: Body Armours
+Rarity: Rare
+Dragon Shell
+Vaal Cuirass
+--------
+Armour:
+Evasion Rating: abc
+--------
+Sockets:
+--------
+Item Level:
+--------
+Quality:

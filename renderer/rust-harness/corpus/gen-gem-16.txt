@@ -1,0 +1,8 @@
+Item Class: Skill Gems
+Rarity: Gem
+Galvanic Shards
+--------
+Attack, Ammunition, Projectile, Lightning
+Level: 11
+--------
+Sockets: G G G

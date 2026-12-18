@@ -1,0 +1,11 @@
+Item Class: Body Armours
+Rarity: Normal
+Vaal Cuirass
+--------
+Stack Size: 1/1
+--------
+Sockets: S S
+--------
+Grants Skill: Something Unknown
+--------
+Grants Skill: Level 5 Blink

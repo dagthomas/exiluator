@@ -1,0 +1,12 @@
+Item Class: One Hand Swords
+Rarity: Magic
+Vampiric Blade of Skill
+--------
+Physical Damage: 30-50
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.55
+--------
+Item Level: 71
+--------
+{ Suffix Modifier "of Skill" (Tier: 1) — Attack, Speed }
+6(5-7)% increased Attack Speed

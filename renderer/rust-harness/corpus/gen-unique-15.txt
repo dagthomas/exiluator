@@ -1,0 +1,8 @@
+Item Class: Body Armours
+Rarity: Unique
+Totally Fake Unique
+Vaal Cuirass
+--------
+Armour: 250
+--------
+Item Level: 40

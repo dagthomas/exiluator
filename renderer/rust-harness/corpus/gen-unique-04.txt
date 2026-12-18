@@ -1,0 +1,13 @@
+Item Class: Helmets
+Rarity: Unique
+Sandstorm Visage
+Chain Tiara
+--------
+Energy Shield: 60
+--------
+Item Level: 70
+--------
+{ Unique Modifier }
+Enemies in your Presence are Blinded
+{ Unique Modifier — Critical }
++45(40-50)% to Critical Damage Bonus

@@ -1,0 +1,24 @@
+Item Class: Body Armours
+Rarity: Rare
+Corpse Shelter
+Runeforged Ornate Plate
+--------
+Armour: 590 (augmented)
+--------
+Requires: Level 65, 121 Str
+--------
+Sockets: S S
+--------
+Item Level: 78
+--------
++120 to maximum Life (rune)
+Bonded: +20 to Armour (rune)
+--------
+{ Prefix Modifier "Thickened" (Tier: 6) — Defences }
++70(64-85) to Armour
+{ Suffix Modifier "of the Rainbow" (Tier: 4) — Elemental, Fire, Cold, Lightning, Resistance }
++9(9-12)% to all Elemental Resistances
+{ Crafted Suffix Modifier "of Craft" (Rank: 2) — Attribute }
++15(13-17) to Strength
+--------
+Corrupted

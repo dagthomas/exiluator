@@ -1,0 +1,9 @@
+Item Class: Rings
+Rarity: Rare
+Rapture Loop
+Ruby Ring
+--------
+Item Level: 76
+--------
+{ "Robust" }
++61(55-69) to maximum Life

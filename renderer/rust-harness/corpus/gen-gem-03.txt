@@ -1,0 +1,9 @@
+Item Class: Skill Gems
+Rarity: Gem
+Ice Nova
+--------
+Spell, AoE, Cold, Nova
+Level: 1
+Mana Cost: 12
+--------
+Sockets: G-G-G-G-G-G

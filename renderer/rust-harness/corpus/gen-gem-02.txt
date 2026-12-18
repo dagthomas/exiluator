@@ -1,0 +1,15 @@
+Item Class: Skill Gems
+Rarity: Gem
+Fireball
+--------
+Spell, AoE, Projectile, Fire
+Level: 20 (Max)
+Mana Cost: 98
+Cast Time: 1.20 sec
+Quality: +20% (augmented)
+--------
+Requires: Level 90 (unmet), 205 (unmet) Int
+--------
+Sockets: G G G G G
+--------
+Corrupted

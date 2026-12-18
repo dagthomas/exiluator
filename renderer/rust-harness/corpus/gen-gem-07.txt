@@ -1,0 +1,11 @@
+Item Class: Support Gems
+Rarity: Gem
+Controlled Destruction
+--------
+Support, Spell
+Category: Critical
+Support Requirements: +5 Int
+--------
+Supports Spell Skills, granting them more Damage but making them unable to deal Critical Hits.
+--------
+This is a Support Gem. It does not grant a bonus to your character, but to skills in sockets connected to it.

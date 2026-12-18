@@ -1,0 +1,18 @@
+Item Class: Expedition Logbooks
+Rarity: Normal
+Expedition Logbook
+--------
+Area Level: 79
+--------
+Item Level: 79
+--------
+Vaal Ruins
+Knights of the Sun
+Area contains 2 additional Chest Markers (implicit)
+12% increased number of Runic Monster Markers (implicit)
+--------
+Howling Caves
+Black Scythe Mercenaries
+25% increased Effect of Remnants in Area (implicit)
+--------
+Take this item to Dannig in your Hideout to open portals to an expedition.

@@ -1,0 +1,7 @@
+Item Class: Skill Gems
+Rarity: Gem
+Ancestral Warrior Totem
+--------
+Meta, Totem
+Level: 8
+Quality: +3% (augmented)

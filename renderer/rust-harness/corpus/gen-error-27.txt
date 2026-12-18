@@ -1,0 +1,11 @@
+Item Class: Helmets
+Rarity: Rare
+Doom Horn
+Zealot Crown
+--------
+Sockets: S
+--------
+Item Level: 80
+--------
+Grants Skill: Level 11 Blink
++50 to all Attributes (rune)

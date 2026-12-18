@@ -1,0 +1,64 @@
+{
+  "unit": "ipc/",
+  "files": 2,
+  "fingerprint": "18553d4af2dd47d7",
+  "file_sha256": {
+    "ipc/KeyToCode.ts": "15d8594ebafe493994dd1e15fd824e05db620d5ac8a2a7e5be441e5f49cc7bb5",
+    "ipc/types.ts": "39c60fba6c5f54fc972cf97bf8704ec93af301c36554fc6f1046299d69c61707"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 645,
+  "cases_hash": "15489ffb9073438d",
+  "coverage": {
+    "lines": 253,
+    "reached": 253,
+    "files": [
+      {
+        "file": "ipc/KeyToCode.ts",
+        "lines": 253,
+        "reached": 253,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 645,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "ipc/KeyToCode.ts"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.1",
+    "v8": "13.6.233.17-node.58",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "en-GB"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/ipc-rs"
+    ],
+    "cwd": "../.."
+  }
+}

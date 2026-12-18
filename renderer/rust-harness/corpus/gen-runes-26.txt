@@ -1,0 +1,18 @@
+Item Class: Two Hand Maces
+Rarity: Rare
+Brood Crusher
+Zealot Greathammer
+--------
+Physical Damage: 112-151
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.05
+--------
+Sockets: S S 
+--------
+Item Level: 80
+--------
+All damage with this Weapon causes Electrocution buildup (rune)
+18% increased Physical Damage (rune)
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life

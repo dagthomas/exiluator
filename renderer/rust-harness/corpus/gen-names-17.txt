@@ -1,0 +1,11 @@
+Item Class: Support Gems
+Rarity: Gem
+Accelerated Growth
+Second Name Line
+--------
+Support
+Level: 2
+--------
+Requires: Level 3
+--------
+Sockets: W W-W

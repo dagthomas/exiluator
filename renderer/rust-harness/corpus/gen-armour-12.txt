@@ -1,0 +1,26 @@
+Item Class: Helmets
+Rarity: Rare
+Sol Dome
+Ancestral Tiara
+--------
+Quality: +12% (augmented)
+Energy Shield: 222 (augmented)
+--------
+Requires: Level 80, 105 Int
+--------
+Sockets: S
+--------
+Item Level: 82
+--------
++30 to maximum Mana (rune)
+--------
+{ Prefix Modifier "Unassailable" (Tier: 1) — Defences }
++73(71-80) to maximum Energy Shield
+{ Prefix Modifier "Summoner's" (Tier: 1) — Minion }
++2 to Level of all Minion Skills
+{ Suffix Modifier "of the Prodigy" (Tier: 3) — Attribute }
++29(28-30) to Intelligence
+{ Suffix Modifier "of Destruction" (Tier: 2) — Critical }
++24(20-24)% to Critical Damage Bonus — 20% Increased
+--------
+Mirrored

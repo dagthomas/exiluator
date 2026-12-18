@@ -1,0 +1,15 @@
+Item Class: Body Armours
+Rarity: Rare
+You cannot use this item. Its stats will be ignored
+--------
+Dragon Shell
+Vaal Cuirass
+--------
+Armour: 684
+--------
+Requires: Level 73 (unmet), 157 (unmet) Str
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life

@@ -1,0 +1,29 @@
+Item Class: Waystones
+Rarity: Rare
+Howling Refuge
+Waystone (Tier 15)
+--------
+Revives Available: 1 (augmented)
+Pack Size: +12% (augmented)
+Rare Monsters: +30% (augmented)
+Waystone Drop Chance: +105% (augmented)
+Item Rarity: +40% (augmented)
+Monster Rarity: +12% (augmented)
+Monster Effectiveness: +20% (augmented)
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Frozen" }
+Area has patches of Chilled Ground
+{ Prefix Modifier "Faridun" }
+Area contains 5(4-6) additional packs of Faridun Monsters
+{ Suffix Modifier "of Smothering" }
+Players have 40% less Recovery Rate of Life and Energy Shield
+{ Suffix Modifier "of Souls" }
+Natural Rare Monsters in Area Eat the Souls of slain Monsters in their Presence
+{ Desecrated Suffix Modifier "of Abyss" }
+Map contains an additional Abyss
+--------
+Corrupted
+--------
+Note: ~b/o 10 exalted

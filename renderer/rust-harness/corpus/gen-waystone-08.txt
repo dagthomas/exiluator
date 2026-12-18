@@ -1,0 +1,8 @@
+Item Class: Maps
+Rarity: Rare
+Howling Refuge
+Blighted Waystone (Tier 4)
+--------
+Revives Available: 2
+--------
+Item Level: 70

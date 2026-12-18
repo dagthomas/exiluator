@@ -1,0 +1,17 @@
+Item Class: Bows
+Rarity: Rare
+Storm Thirst
+Gemini Bow
+--------
+Physical Damage: 100-200
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.20
+--------
+Sockets: S S 
+--------
+Item Level: 80
+--------
+Adds 14 to 22 Fire Damage (rune)
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life

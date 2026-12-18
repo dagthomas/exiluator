@@ -1,0 +1,13 @@
+Item Class: Rings
+Rarity: Magic
+Prismatic Ring of the Rainbow
+--------
+Quality (Life and Mana Modifiers): +12% (augmented)
+--------
+Item Level: 60
+--------
+{ Implicit Modifier — Elemental, Fire, Cold, Lightning, Resistance }
++8(7-10)% to all Elemental Resistances
+--------
+{ Suffix Modifier "of the Rainbow" (Tier: 4) — Elemental, Fire, Cold, Lightning, Resistance }
++9(9-12)% to all Elemental Resistances

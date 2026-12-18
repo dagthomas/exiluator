@@ -1,0 +1,8 @@
+Item Class: Traps
+Rarity: Normal
+Clay Trap
+--------
+Item Level: 12
+--------
+{ Implicit Modifier }
+Trap Rearm time is 4 seconds

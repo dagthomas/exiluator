@@ -1,0 +1,5 @@
+Item Class: Pinnacle Keys
+Rarity: Currency
+Ancient Crisis Fragment
+--------
+Stack Size: 2/10

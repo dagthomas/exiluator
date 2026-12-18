@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Thaumaturgic Flux (Level 10)
+--------
+Stack Size: 2/10
+--------
+Used in crafting
+--------
+Right click this item then left click an item to apply it.

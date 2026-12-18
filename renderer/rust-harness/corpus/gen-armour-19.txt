@@ -1,0 +1,20 @@
+Item Class: Shields
+Rarity: Rare
+Dusk Bastion
+Rampart Tower Shield
+--------
+Block chance: 26%
+Armour: 215 (augmented)
+--------
+Requires: Level 45, 82 Str
+--------
+Sockets: S
+--------
+Item Level: 50
+--------
+Grants Skill: Raise Shield
+--------
+{ Prefix Modifier "Layered" (Tier: 5) — Defences }
+40(27-42)% increased Armour
+{ Suffix Modifier "of Walling" (Tier: 2) — Block }
+22(20-24)% increased Block chance

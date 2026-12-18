@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Essence of the Body
+--------
+Stack Size: 9/10
+--------
+Upgrades a Magic item to a Rare item, adding a guaranteed modifier
+--------
+Right click this item then left click an item to apply it.

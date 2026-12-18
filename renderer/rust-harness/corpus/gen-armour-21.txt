@@ -1,0 +1,15 @@
+Item Class: Foci
+Rarity: Rare
+Oblivion Hold
+Twig Focus
+--------
+Energy Shield: 12
+--------
+Item Level: 5
+--------
+{ Prefix Modifier "Apprentice's" (Tier: 8) — Damage, Caster }
+30(25-34)% increased Spell Damage
+{ Suffix Modifier "of Talent" (Tier: 1) — Caster, Speed }
+9(9-12)% increased Cast Speed
+{ Suffix Modifier "of Excitement" (Tier: 6) — Mana }
+12(10-19)% reduced Mana Regeneration Rate

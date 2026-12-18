@@ -1,0 +1,13 @@
+Item Class: Tablet
+Rarity: Magic
+Irradiated Tablet
+--------
+Item Level: 70
+--------
+Adds Irradiated to a Map (implicit)
+7 uses remaining (implicit)
+--------
+{ Prefix Modifier "Gilded" }
+18(10-20)% increased Gold found in Map
+{ Suffix Modifier "of Learning" }
+5(4-6)% increased Experience gain in Map

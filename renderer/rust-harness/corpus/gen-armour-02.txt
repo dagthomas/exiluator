@@ -1,0 +1,12 @@
+Item Class: Body Armours
+Rarity: Normal
+Exceptional Vaal Cuirass
+--------
+Quality: +20% (augmented)
+Armour: 684 (augmented)
+--------
+Requires: Level 73, 157 Str
+--------
+Sockets: S S S
+--------
+Item Level: 82

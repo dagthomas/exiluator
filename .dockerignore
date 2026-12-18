@@ -1,0 +1,6 @@
+**/target
+**/node_modules
+rust/craft-web/pkg
+rust/craft-web/dist
+renderer/dist
+.git

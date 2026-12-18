@@ -1,0 +1,91 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "ipc/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "ipc-rs",
+  "exports": [
+    {
+      "name": "hotkeyToString",
+      "file": "ipc/KeyToCode.ts",
+      "line": 227,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ctrl",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "shift",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "alt",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mergeTwoHotkeys",
+      "file": "ipc/KeyToCode.ts",
+      "line": 247,
+      "params": [
+        {
+          "name": "str1",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "str2",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isModKey",
+      "file": "ipc/KeyToCode.ts",
+      "line": 254,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

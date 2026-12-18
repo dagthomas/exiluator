@@ -1,0 +1,13 @@
+Item Class: Rings
+Rarity: Rare
+Rapture Loop
+Ruby Ring
+--------
+Item Level: abc
+--------
+{ Prefix Modifier "Robust" (Tier: 8) — Life — 25% Increased }
++61(55-69) to maximum Life
+{ Suffix Modifier "of X" — 10% Increased }
+1.5(1-2) Life Regeneration per second
+{ Suffix Modifier "of Y" (Tier: 0) — Mana, Life — Bogus }
++20(17-20) to Strength

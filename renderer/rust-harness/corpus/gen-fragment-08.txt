@@ -1,0 +1,5 @@
+Item Class: Breachstones
+Rarity: Normal
+Breachstone
+--------
+Stack Size: 1/1

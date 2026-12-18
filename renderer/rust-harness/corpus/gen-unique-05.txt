@@ -1,0 +1,9 @@
+Item Class: Helmets
+Rarity: Unique
+Vestige of Darkness
+Tenebrous Crown
+--------
+Item Level: 70
+--------
+{ Unique Modifier }
+Enemies in your Presence are Blinded

@@ -1,0 +1,7 @@
+Item Class: Map Fragments
+Rarity: Normal
+Cowardly Fate
+--------
+Stack Size: 1/5
+--------
+Item Level: 79

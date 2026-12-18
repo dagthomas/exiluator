@@ -1,0 +1,14 @@
+Item Class: One Hand Maces
+Rarity: Rare
+Smithing Hammer
+--------
+Physical Damage: 0
+Fire Damage: 23-35
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.45
+--------
+Requires: Level 33, 76 Str
+--------
+Item Level: 44
+--------
+Unidentified (Tier 3)

@@ -1,0 +1,9 @@
+Item Class: Omen
+Rarity: Currency
+Omen of Corruption
+--------
+Stack Size: 1/10
+--------
+While this item is active in your inventory your next Vaal Orb will always result in a modified item
+--------
+Right click on this item to make it active or inactive.

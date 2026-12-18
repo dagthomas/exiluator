@@ -1,0 +1,8 @@
+Item Class: Jewels
+Rarity: Unique
+Grand Spectrum
+Sapphire
+--------
+Item Level: 71
+--------
+Corrupted

@@ -1,0 +1,17 @@
+Item Class: Jewels
+Rarity: Rare
+Hypnotic Bliss
+Time-Lost Sapphire
+--------
+Radius: Medium
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Vigorous" }
+Small Passive Skills in Radius also grant +5(4-8) to maximum Life
+{ Suffix Modifier "of Raging" }
+Notable Passive Skills in Radius also grant +1 to Maximum Rage
+{ Suffix Modifier "of Raging" }
+Upgrades Radius to Large
+--------
+Corrupted

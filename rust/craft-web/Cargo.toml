@@ -1,0 +1,22 @@
+[package]
+name = "craft-web"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "The craft check in the browser: the craft crate compiled to WebAssembly for poe.dagthom.as."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+craft = { path = "../craft" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+
+[workspace]

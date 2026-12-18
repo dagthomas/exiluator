@@ -1,0 +1,34 @@
+Item Class: Bows
+Rarity: Rare
+Storm Thirst
+Gemini Bow
+--------
+Quality: +20% (augmented)
+Physical Damage: 123-228 (augmented)
+Elemental Damage: 10-20 (augmented), 5-9 (augmented)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.32 (augmented)
+--------
+Requires: Level 78, 163 Dex
+--------
+Sockets: S S
+--------
+Item Level: 82
+--------
+32% increased Physical Damage (rune)
+--------
+{ Implicit Modifier — Attack }
+Bow Attacks fire an additional Arrow
+--------
+{ Prefix Modifier "Merciless" (Tier: 1) — Damage, Physical, Attack }
+170(170-179)% increased Physical Damage
+{ Prefix Modifier "Flaring" (Tier: 4) — Damage, Physical, Attack }
+Adds 21(16-24) to 37(28-42) Physical Damage
+{ Prefix Modifier "Scorching" (Tier: 8) — Damage, Elemental, Fire, Attack }
+Adds 10(8-13) to 20(15-22) Fire Damage
+{ Prefix Modifier "Icy" (Tier: 9) — Damage, Elemental, Cold, Attack }
+Adds 5(4-6) to 9(7-11) Cold Damage
+{ Suffix Modifier "of Celebration" (Tier: 3) — Attack, Speed }
+10(8-10)% increased Attack Speed
+{ Suffix Modifier "of Many" (Tier: 1) — Attack }
+Bow Attacks fire 2 additional Arrows

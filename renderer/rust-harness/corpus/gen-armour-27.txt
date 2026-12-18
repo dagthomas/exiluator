@@ -1,0 +1,16 @@
+Item Class: Helmets
+Rarity: Rare
+Doom Horn
+Zealot Crown
+--------
+Armour: 143
+Energy Shield: 41
+--------
+Sockets: S
+--------
+Item Level: 80
+--------
+Grants Skill: Level 11 Blink (rune)
+--------
+{ Prefix Modifier "Robust" (Tier: 8) — Life }
++61(55-69) to maximum Life

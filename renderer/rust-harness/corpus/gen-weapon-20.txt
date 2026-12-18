@@ -1,0 +1,17 @@
+Item Class: Daggers
+Rarity: Rare
+Skull Sever
+Glass Shank
+--------
+Physical Damage: 5-11
+Critical Hit Chance: 11.50% (augmented)
+Attacks per Second: 1.55
+--------
+Item Level: 3
+--------
+{ Prefix Modifier "Glinting" — Damage, Physical, Attack }
+No Physical Damage
+{ Suffix Modifier "of Needling" (Tier: 1) — Critical }
++1.5(1.01-1.5)% to Critical Hit Chance
+{ Suffix Modifier "of Reach" }
++0.5 metres to Melee Strike Range with Daggers

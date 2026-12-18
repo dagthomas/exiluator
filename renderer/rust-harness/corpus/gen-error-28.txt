@@ -1,0 +1,12 @@
+Item Class: Body Armours
+Rarity: Rare
+Dragon Shell
+Vaal Cuirass
+--------
+Sockets: S S
+--------
+Item Level: 81
+--------
+This is not a rune stat (rune)
++999 to maximum Life (rune)
++7% to Fire Resistance (rune)

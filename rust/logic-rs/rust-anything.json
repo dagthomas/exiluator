@@ -1,0 +1,139 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "renderer/rust-harness/logic.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "logic-rs",
+  "exports": [
+    {
+      "name": "parseItem",
+      "file": "renderer/rust-harness/logic.ts",
+      "line": 90,
+      "params": [
+        {
+          "name": "clipboard",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "itemPresets",
+      "file": "renderer/rust-harness/logic.ts",
+      "line": 96,
+      "params": [
+        {
+          "name": "clipboard",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "opts",
+          "ts_type": "PresetOptions",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "tradeRequest",
+      "file": "renderer/rust-harness/logic.ts",
+      "line": 103,
+      "params": [
+        {
+          "name": "clipboard",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "opts",
+          "ts_type": "PresetOptions",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "presetIndex",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "tweak",
+          "ts_type": "Tweak",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "bulkTradeRequest",
+      "file": "renderer/rust-harness/logic.ts",
+      "line": 118,
+      "params": [
+        {
+          "name": "clipboard",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "opts",
+          "ts_type": "PresetOptions",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "have",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "listingDisplayItem",
+      "file": "renderer/rust-harness/logic.ts",
+      "line": 130,
+      "params": [
+        {
+          "name": "listingJson",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

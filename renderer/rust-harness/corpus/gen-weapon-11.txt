@@ -1,0 +1,19 @@
+Item Class: Wands
+Rarity: Rare
+Gale Song
+Siphoning Wand
+--------
+Requires: Level 11, 25 Int
+--------
+Sockets: S
+--------
+Item Level: 16
+--------
+Grants Skill: Level 3 Mana Drain
+--------
+40% increased Spell Damage (rune)
+--------
+{ Prefix Modifier "Apprentice's" (Tier: 8) — Damage, Caster }
+30(25-34)% increased Spell Damage
+{ Suffix Modifier "of the Magus" (Tier: 1) — Caster, Gem }
++2 to Level of all Spell Skills

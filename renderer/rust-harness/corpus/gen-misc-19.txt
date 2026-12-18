@@ -1,0 +1,7 @@
+Item Class: Body Armours
+Rarity: Magic
+Vaal Cuirass Vaal Cuirass
+--------
+Armour: 600
+--------
+Item Level: 80

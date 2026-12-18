@@ -1,0 +1,11 @@
+Item Class: Inscribed Ultimatum
+Rarity: Currency
+Inscribed Ultimatum
+--------
+Area Level: 78
+Number of Trials: 10
+Victorious Fate
+--------
+Item Level: 78
+--------
+Take this item to the Temple of Chaos to participate in a Trial of Chaos.

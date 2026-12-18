@@ -1,0 +1,15 @@
+Item Class: Wands
+Rarity: Rare
+Gale Song
+Siphoning Wand
+--------
+Requires: Level 11, 25 Int
+--------
+Sockets: S 
+--------
+Item Level: 80
+--------
+Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers (rune)
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life

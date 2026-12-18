@@ -1,0 +1,10 @@
+Item Class: Augment
+Rarity: Currency
+Soul Core of Tacati
+--------
+Stack Size: 3/10
+--------
+Martial Weapon: 25% increased Magnitude of Poison you inflict
+Armour: +13% to Chaos Resistance
+--------
+Place into an empty Augment Socket in a Martial Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other socketable items.

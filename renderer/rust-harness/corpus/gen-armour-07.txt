@@ -1,0 +1,30 @@
+Item Class: Body Armours
+Rarity: Rare
+Dragon Shell
+Vaal Cuirass
+--------
+Quality: +20% (augmented)
+Armour: 1423 (augmented)
+--------
+Requires: Level 73, 157 Str
+--------
+Sockets: S S
+--------
+Item Level: 81
+--------
+16% increased Armour, Evasion and Energy Shield (rune)
++14% to Fire Resistance (rune)
+--------
+{ Prefix Modifier "Impenetrable" (Tier: 1) — Defences }
+98(92-100)% increased Armour
+{ Prefix Modifier "Fecund" (Tier: 3) — Life }
++134(125-149) to maximum Life
+{ Prefix Modifier "Champion's" (Tier: 4) — Life, Defences }
+39(33-38)% increased Armour
++29(27-34) to maximum Life
+{ Suffix Modifier "of the Volcano" (Tier: 2) — Elemental, Fire, Resistance }
++38(36-40)% to Fire Resistance
+{ Suffix Modifier "of the Titan" (Tier: 2) — Attribute }
++30(28-30) to Strength
+{ Suffix Modifier "of Thick Skin" (Tier: 5) }
++152(131-181) to Stun Threshold

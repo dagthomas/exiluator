@@ -1,0 +1,11 @@
+Item Class: Gloves
+Rarity: Normal
+Suede Bracers
+--------
+Evasion Rating: 10
+--------
+Item Level: 1
+--------
+Note:
+--------
+Note: ~b/o 1 chaos

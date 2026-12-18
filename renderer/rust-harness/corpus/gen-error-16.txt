@@ -1,0 +1,4 @@
+Classe do Item: Anéis
+Raridade: Raro
+Aperto do Tormento
+Anel de Rubi

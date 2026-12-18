@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Refined Esh's Catalyst
+--------
+Stack Size: 3/50
+--------
+Adds quality that enhances Lightning modifiers on a Jewel
+--------
+Right click this item then left click an item to apply it.

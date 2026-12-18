@@ -1,0 +1,7 @@
+Item Class: Waystones
+Rarity: Normal
+Waystone (Tier 17)
+--------
+Revives Available: 5
+--------
+Item Level: 84

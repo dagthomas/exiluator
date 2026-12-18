@@ -1,0 +1,9 @@
+Item Class: Staves
+Rarity: Normal
+Gelid Staff
+--------
+Quality: +5% (augmented)
+--------
+Item Level: 30
+--------
+Grants Skill: Level 6 Freezing Shards

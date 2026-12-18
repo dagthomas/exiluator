@@ -1,0 +1,12 @@
+Item Class: Mana Flasks
+Rarity: Magic
+Concentrated Giant Mana Flask
+--------
+Recovers 180 Mana over 2.50 Seconds
+Consumes 10 of 75 Charges on use
+Currently has 1 Charges
+--------
+Item Level: 33
+--------
+{ Prefix Modifier "Concentrated" (Tier: 4) }
+45(41-45)% increased Amount Recovered

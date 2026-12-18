@@ -1,0 +1,16 @@
+Item Class: Charms
+Rarity: Magic
+Golden Charm of the Stretching
+--------
+Quality: +5% (augmented)
+Lasts 1.00 Second
+Consumes 80 of 80 Charges on use
+Currently has 12 Charges
+20% increased Rarity of Items found
+--------
+Item Level: 66
+--------
+Used when you kill a Rare or Unique enemy (implicit)
+--------
+{ Suffix Modifier "of the Stretching" (Tier: 2) }
+24(22-27)% increased Duration

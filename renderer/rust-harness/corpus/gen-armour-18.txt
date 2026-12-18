@@ -1,0 +1,12 @@
+Item Class: Boots
+Rarity: Rare
+Gale Stride
+Embossed Boots
+--------
+Evasion Rating: 80
+--------
+Item Level: 33
+--------
++25% to Fire Resistance
++60 to maximum Life
+30% increased Movement Speed

@@ -1,0 +1,11 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Vaal Orb
+--------
+Stack Size: 12/20
+--------
+Corrupts an item, modifying it unpredictably
+--------
+Right click this item then left click an item to apply it.
+--------
+Note: ~price 1/3 exalted

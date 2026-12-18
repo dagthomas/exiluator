@@ -1,0 +1,8 @@
+Rarity: Gem
+Cast on Critical
+--------
+Meta, Persistent, Buff, Trigger
+Level: 18
+Reservation: 100 Spirit
+--------
+Sockets: G G G

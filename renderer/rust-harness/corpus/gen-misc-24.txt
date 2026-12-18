@@ -1,0 +1,5 @@
+Item Class: Stackable Currency
+Rarity: Normal
+Some Voidstone
+--------
+Socket this into your Atlas to increase the Tier of all Maps.

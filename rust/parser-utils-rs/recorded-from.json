@@ -1,0 +1,63 @@
+{
+  "unit": "renderer/src/parser/utils.ts",
+  "files": 1,
+  "fingerprint": "484551c58c206c6f",
+  "file_sha256": {
+    "renderer/src/parser/utils.ts": "837b47c385d0346e84fe5c21141034e4bdf481f7e815e35e53643796b321b541"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 401,
+  "cases_hash": "cd257e231c757549",
+  "coverage": {
+    "lines": 9,
+    "reached": 9,
+    "files": [
+      {
+        "file": "renderer/src/parser/utils.ts",
+        "lines": 9,
+        "reached": 9,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 401,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "renderer/src/parser/utils.ts"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.1",
+    "v8": "13.6.233.17-node.58",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "en-GB"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/parser-utils-rs"
+    ],
+    "cwd": "../.."
+  }
+}

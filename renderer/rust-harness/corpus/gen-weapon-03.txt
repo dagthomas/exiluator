@@ -1,0 +1,28 @@
+Item Class: Crossbows
+Rarity: Rare
+Havoc Core
+Alloy Crossbow
+--------
+Physical Damage: 20-80
+Fire Damage: 7-11 (augmented)
+Cold Damage: 6-10 (augmented)
+Lightning Damage: 1-20 (augmented)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.60
+Reload Time: 0.75
+--------
+Requires: Level 26, 31 Str, 31 Dex
+--------
+Sockets: S S S
+--------
+Item Level: 30
+--------
+Adds 7 to 11 Fire Damage (rune)
+Adds 6 to 10 Cold Damage (rune)
+Adds 1 to 20 Lightning Damage (rune)
+--------
+{ Implicit Modifier }
+Loads an additional bolt
+--------
+{ Suffix Modifier "of Bursting" (Tier: 1) — Attack }
+Loads 2 additional bolts

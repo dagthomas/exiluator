@@ -1,0 +1,11 @@
+Item Class: Body Armours
+Rarity: Magic
+Abyssal Cuirass
+--------
+Armour: 570
+--------
+Sockets: S S S
+--------
+Item Level: 80
+--------
+Mirrored

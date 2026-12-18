@@ -1,0 +1,49 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "renderer/src/parser/utils.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "parser-utils-rs",
+  "exports": [
+    {
+      "name": "combinations",
+      "file": "renderer/src/parser/utils.ts",
+      "line": 1,
+      "params": [
+        {
+          "name": "arr",
+          "ts_type": "unknown[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "avg",
+      "file": "renderer/src/parser/utils.ts",
+      "line": 8,
+      "params": [
+        {
+          "name": "arr",
+          "ts_type": "number[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

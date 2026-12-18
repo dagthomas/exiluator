@@ -1,0 +1,6 @@
+Classe d'objet: Bagues
+Rareté: Rare
+Étreinte du Tourment
+Bague de rubis
+--------
+Niveau de l'objet: 76

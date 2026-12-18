@@ -1,0 +1,5 @@
+Item Class: Incubators
+Rarity: Currency
+Vaal Siphoner
+--------
+Stack Size: 1/10

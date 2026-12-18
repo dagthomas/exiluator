@@ -1,0 +1,12 @@
+Item Class: Jewels
+Rarity: Magic
+Vile Emerald of Speed
+--------
+Quality (Chaos Modifiers): +10% (augmented)
+--------
+Item Level: 71
+--------
+{ Prefix Modifier "Vile" — Damage, Chaos }
+9(7-13)% increased Chaos Damage
+{ Suffix Modifier "of Speed" — Speed }
+3(2-4)% increased Skill Speed

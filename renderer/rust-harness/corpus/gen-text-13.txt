@@ -1,0 +1,11 @@
+Item Class: Amulets
+Rarity: Rare
+Eagle Heart
+Stellar Amulet
+--------
+Item Level: 80
+--------
+Grants Skill: Level 12 Lightning Bolt
+--------
+{ Implicit Modifier — Attribute }
++7(5-7) to all Attributes

@@ -1,0 +1,5 @@
+Item Class: Stackable Currency
+Rarity: Normal
+Weird Brain
+--------
+Combine this with four other different samples in Tane's Laboratory.

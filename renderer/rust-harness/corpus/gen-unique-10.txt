@@ -1,0 +1,10 @@
+Item Class: Body Armours
+Rarity: Unique
+Superior Vaal Cuirass
+--------
+Quality: +10% (augmented)
+Armour: 600
+--------
+Item Level: 80
+--------
+Unidentified

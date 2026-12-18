@@ -1,0 +1,7 @@
+Item Class: Uncut Support Gems
+Rarity: Currency
+Uncut Support Gem (Level 5)
+--------
+Level: 5
+--------
+Stack Size: 2/10

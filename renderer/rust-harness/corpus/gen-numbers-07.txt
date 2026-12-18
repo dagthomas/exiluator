@@ -1,0 +1,13 @@
+Item Class: Waystones
+Rarity: Normal
+Waystone (Tier 2)
+--------
+Map Tier: -1.5
+--------
+Revives Available:
+Pack Size: +abc%
+Magic Monsters: 12.9%
+Rare Monsters: -7%
+Unknown Thing: +5%
+--------
+Item Level: Infinity

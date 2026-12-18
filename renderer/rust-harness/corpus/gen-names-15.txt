@@ -1,0 +1,5 @@
+Item Class: Stackable Currency
+Rarity: Unique
+Exalted Orb
+--------
+Stack Size: 3/20

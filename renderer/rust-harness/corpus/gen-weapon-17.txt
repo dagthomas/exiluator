@@ -1,0 +1,13 @@
+Item Class: Flails
+Rarity: Magic
+Burning Iron Flail
+--------
+Physical Damage: 10-22
+Fire Damage: 3-6 (augmented)
+Critical Hit Chance: 10.00%
+Attacks per Second: 1.45
+--------
+Item Level: 11
+--------
+{ Prefix Modifier "Burning" (Tier: 10) — Damage, Elemental, Fire, Attack }
+Adds 3(1-3) to 6(4-6) Fire Damage

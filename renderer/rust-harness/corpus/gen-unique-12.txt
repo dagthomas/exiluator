@@ -1,0 +1,17 @@
+Item Class: One Hand Maces
+Rarity: Unique
+Serle's Grit
+Kalguuran Forgehammer
+--------
+Physical Damage: 80-140
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.30
+--------
+Sockets: S S S
+--------
+Item Level: 80
+--------
+Adds 26 to 32 Fire Damage (rune)
+--------
+{ Unique Modifier — Damage, Physical, Attack }
+150(120-160)% increased Physical Damage

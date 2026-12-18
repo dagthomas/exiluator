@@ -1,0 +1,7 @@
+Item Class: Skill Gems
+Rarity: Gem
+Volcano
+--------
+Level: 20
+--------
+Spell

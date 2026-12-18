@@ -1,0 +1,7 @@
+Item Class: Jewels
+Rarity: Magic
+Time-Lost Diamond of Sapphire
+--------
+Radius: Small
+--------
+Item Level: 71

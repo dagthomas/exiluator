@@ -1,0 +1,18 @@
+Item Class: Body Armours
+Rarity: Rare
+Golem Coat
+Abyssal Cuirass
+--------
+Armour: 570
+--------
+Sockets: S S
+--------
+Item Level: 84
+--------
++15 to Spirit (rune)
++7 to Dexterity (added rune)
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life
+{ Suffix Modifier "of Spirit" (Tier: 1) }
++30(30-39) to Spirit

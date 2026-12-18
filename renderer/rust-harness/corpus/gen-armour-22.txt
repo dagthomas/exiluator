@@ -1,0 +1,12 @@
+Item Class: Body Armours
+Rarity: Rare
+Empyrean Jack
+Plated Raiment
+--------
+Armour: 300
+Energy Shield: 80
+--------
+Item Level: 70
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life

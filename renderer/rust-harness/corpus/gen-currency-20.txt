@@ -1,0 +1,7 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Fracturing Orb
+--------
+Stack Size: abc
+--------
+Fracture a random modifier on a Rare item with at least 4 modifiers, locking it in place.

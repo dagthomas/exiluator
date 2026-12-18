@@ -1,0 +1,16 @@
+Item Class: Quivers
+Rarity: Rare
+Hate Quill
+Broadhead Quiver
+--------
+Requires: Level 10
+--------
+Item Level: 22
+--------
+{ Implicit Modifier — Damage, Physical, Attack }
+Adds 1(1-2) to 3(2-3) Physical Damage to Attacks
+--------
+{ Prefix Modifier "Vaporous" (Tier: 5) }
+12(11-13)% increased Projectile Speed
+{ Suffix Modifier "of the Thunderhead" — Damage, Elemental, Attack }
+18(15-22)% increased Elemental Damage with Attacks

@@ -1,0 +1,21 @@
+Item Class: Helmets
+Rarity: Rare
+Blight Visage
+Runeforged Jungle Tiara
+--------
+Energy Shield: 67
+--------
+Sockets: S S
+--------
+Item Level: 60
+--------
+10% increased Area of Effect (rune)
+15% increased Pin Duration (rune)
+--------
+{ Prefix Modifier "Stalwart" — Life, Defences — 15% Increased }
++10(8-12) to maximum Life
+{ Suffix Modifier "of Shining" (Tier: 1) }
+15% increased Light Radius
++31(25-40) to Accuracy Rating
+--------
+Sanctified

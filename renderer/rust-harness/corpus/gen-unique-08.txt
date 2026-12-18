@@ -1,0 +1,20 @@
+Item Class: Rings
+Rarity: Unique
+Blackheart
+Iron Ring
+--------
+Requires: Level 8
+--------
+Item Level: 10
+--------
+{ Implicit Modifier — Damage, Physical, Attack }
+Adds 1 to 4 Physical Damage to Attacks
+--------
+{ Unique Modifier — Damage, Chaos, Attack }
+Adds 4(3-4) to 6(5-8) Chaos Damage to Attacks
+{ Unique Modifier }
+25% chance to Intimidate Enemies for 4 seconds on Hit
+--------
+Mirrored
+--------
+Sanctified

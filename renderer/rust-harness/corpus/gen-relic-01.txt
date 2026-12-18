@@ -1,0 +1,12 @@
+Item Class: Relics
+Rarity: Magic
+Hopeful Urn Relic of Fortune
+--------
+Item Level: 62
+--------
+{ Prefix Modifier "Hopeful" (Tier: 2) }
+12(10-14)% increased maximum Honour
+{ Suffix Modifier "of Fortune" (Tier: 1) }
+8(6-10)% reduced Merchant Prices
+--------
+Place this item on the Relic Altar at the start of the Trial of the Sekhemas

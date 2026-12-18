@@ -1,0 +1,6 @@
+Item Class: Skill Gems
+Rarity: Gem
+Totally Made Up Skill
+--------
+Spell
+Level: 5

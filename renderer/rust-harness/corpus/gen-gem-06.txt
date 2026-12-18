@@ -1,0 +1,11 @@
+Item Class: Skill Gems
+Rarity: Gem
+Raise Zombie
+--------
+Minion, Physical
+Level: 16
+Quality: +7%
+--------
+Sockets: G-G-G-G-G G
+--------
+Mirrored

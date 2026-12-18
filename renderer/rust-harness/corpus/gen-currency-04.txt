@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Scroll of Wisdom
+--------
+Stack Size: 2 448/40
+--------
+Identifies an item
+--------
+Right click this item then left click an item to apply it.

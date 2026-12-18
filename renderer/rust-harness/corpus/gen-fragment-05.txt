@@ -1,0 +1,5 @@
+Item Class: Quest Items
+Rarity: Quest
+Shattered Triskelion
+--------
+A broken relic.

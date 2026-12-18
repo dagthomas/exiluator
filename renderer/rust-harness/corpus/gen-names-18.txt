@@ -1,0 +1,4 @@
+Rarity: Currency
+Exalted Orb
+--------
+Stack Size: 3/20

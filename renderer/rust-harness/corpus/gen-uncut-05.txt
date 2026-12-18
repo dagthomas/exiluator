@@ -1,0 +1,5 @@
+Item Class: Uncut Skill Gems
+Rarity: Gem
+Uncut Skill Gem
+--------
+Level: 3

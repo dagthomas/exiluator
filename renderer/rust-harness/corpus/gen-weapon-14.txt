@@ -1,0 +1,14 @@
+Item Class: Sceptres
+Rarity: Magic
+Rattling Sceptre of the Student
+--------
+Spirit: 100
+--------
+Requires: Level 11, 13 Str, 23 Int
+--------
+Item Level: 15
+--------
+Grants Skill: Level 4 Skeletal Warrior Minion
+--------
+{ Suffix Modifier "of the Student" (Tier: 8) — Attribute }
++10(9-12) to Intelligence

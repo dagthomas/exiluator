@@ -1,0 +1,13 @@
+Item Class: Two Hand Swords
+Rarity: Rare
+Grim Edge
+Ultra Greatsword
+--------
+Physical Damage: 60-120
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.25
+--------
+Item Level: 71
+--------
+{ Prefix Modifier "Heavy" (Tier: 7) — Damage, Physical, Attack }
+45(40-49)% increased Physical Damage

@@ -1,0 +1,13 @@
+Item Class: Jewels
+Rarity: Unique
+From Nothing
+Diamond
+--------
+Limited to: 1
+Radius: Small
+--------
+Item Level: 80
+--------
+{ Unique Modifier }
+Passives in Radius of Vaal Pact can be Allocated
+without being connected to your tree

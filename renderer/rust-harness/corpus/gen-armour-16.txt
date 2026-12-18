@@ -1,0 +1,18 @@
+Item Class: Boots
+Rarity: Rare
+Wrath Spur
+Wrapped Sandals
+--------
+Energy Shield: 30 (augmented)
+--------
+Item Level: 20
+--------
+{ Implicit Modifier — Speed }
+5% increased Movement Speed
+--------
+{ Prefix Modifier "Runner's" (Tier: 6) — Speed }
+10% increased Movement Speed
+{ Suffix Modifier "of the Sloth" (Tier: 1) }
+12(10-15)% reduced Slowing Potency of Debuffs on You
+{ Suffix Modifier "of Daze" (Tier: 1) }
++1.5 metres to Dodge Roll distance

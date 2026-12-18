@@ -1,0 +1,9 @@
+Item Class: Amulets
+Rarity: Rare
+Corona Amulet
+--------
+Sockets: S
+--------
+Item Level: 50
+--------
+Unidentified

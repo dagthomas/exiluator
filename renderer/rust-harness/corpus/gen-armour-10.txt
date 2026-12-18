@@ -1,0 +1,18 @@
+Item Class: Body Armours
+Rarity: Rare
+Havoc Cloak
+Abyssal Cuirass
+--------
+Armour: 800
+--------
+Item Level: 84
+--------
+{ Corruption Enhancement — Defences }
+15(10-20)% increased Armour
+--------
+{ Prefix Modifier "Unmoving" (Tier: 2) — Defences }
+60(51-65)% increased Armour — Unscalable Value
+{ Suffix Modifier "of Nourishment" (Tier: 7) — Life }
+12.5(10.1-14)  Life Regeneration per second
+--------
+Twice Corrupted

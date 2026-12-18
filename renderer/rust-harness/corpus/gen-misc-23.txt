@@ -1,0 +1,5 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Captured Thing
+--------
+Right-click to add this to your bestiary.

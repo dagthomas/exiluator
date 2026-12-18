@@ -1,0 +1,19 @@
+Item Class: Life Flasks
+Rarity: Magic
+Seething Ultimate Life Flask of the Abundant
+--------
+Quality: +20% (augmented)
+Recovers 1104 (augmented) Life over 3.00 (augmented) Seconds
+Consumes 10 of 98 (augmented) Charges on use
+Currently has 98 Charges
+--------
+Requires: Level 60
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Seething" (Tier: 1) — Life }
+60(55-60)% of Recovery applied Instantly
+{ Suffix Modifier "of the Abundant" (Tier: 3) }
++32(28-35) to maximum Charges — Unscalable Value
+--------
+Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters.

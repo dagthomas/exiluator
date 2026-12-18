@@ -1,0 +1,16 @@
+Item Class: Gloves
+Rarity: Rare
+Pandemonium Clutches
+Zealot Gauntlets
+--------
+Armour: 120 (augmented)
+Evasion Rating: 109 (augmented)
+--------
+Item Level: 80
+--------
+{ Desecrated Prefix Modifier "Kurgal's" (Tier: 1) — Life }
++100(90-110) to maximum Life
+{ Desecrated Modifier }
+Desecrated Suffix
+{ Suffix Modifier "of the Gale" — Elemental, Lightning, Resistance }
++20(16-20)% to Lightning Resistance (fractured)

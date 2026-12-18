@@ -1,0 +1,10 @@
+Item Class: Body Armours
+Rarity: Rare
+Golem Coat
+Abyssal Cuirass
+--------
+Armour: 570
+--------
+Requires: wisdom and patience
+--------
+Item Level: 84

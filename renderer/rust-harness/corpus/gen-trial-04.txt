@@ -1,0 +1,12 @@
+Item Class: Inscribed Ultimatum
+Rarity: Normal
+Inscribed Ultimatum
+--------
+Area Level: 80
+Number of Trials: ten
+Deadly Fate
+Cowardly Fate
+--------
+Item Level: 80
+--------
+Corrupted

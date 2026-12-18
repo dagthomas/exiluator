@@ -1,0 +1,9 @@
+Item Class: Tablet
+Rarity: Normal
+Ritual Tablet
+--------
+Item Level: 70
+--------
+{ Implicit Modifier }
+Adds Ritual Altars to a Map
+10 uses remaining

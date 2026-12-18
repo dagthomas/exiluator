@@ -1,0 +1,8 @@
+Item Class: Trial Coins
+Rarity: Normal
+Test of Time Barya
+--------
+Area Level: 75
+Number of Trials: 4
+--------
+Item Level: 75

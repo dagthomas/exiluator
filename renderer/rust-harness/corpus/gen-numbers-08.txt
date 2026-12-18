@@ -1,0 +1,8 @@
+Item Class: Trial Coins
+Rarity: Normal
+Djinn Barya
+--------
+Area Level: Infinity
+Number of Trials:
+--------
+Item Level: -3

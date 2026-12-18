@@ -1,0 +1,11 @@
+Item Class: Body Armours
+Rarity: Unique
+Kingsguard
+Full Plate
+--------
+Armour: 250
+--------
+Item Level: 40
+--------
+{ Unique Modifier — Life }
++90(70-100) to maximum Life

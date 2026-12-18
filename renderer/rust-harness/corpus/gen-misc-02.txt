@@ -1,0 +1,12 @@
+Item Class: Rings
+Rarity: Rare
+Rapture Loop
+Ruby Ring
+--------
+Item Level: 76
+--------
+{ Implicit Modifier — Elemental, Fire, Resistance }
++26(20-30)% to Fire Resistance
+--------
+{ Prefix Modifier "Robust" (Tier: 8) — Life }
++61(55-69) to maximum Life

@@ -84,6 +84,8 @@
     "open_on_poedb": "Open item on PoEDB",
     "open_on_craftofexile": "Open base item on Craft of Exile",
     "info": "Item info",
+    "craft_check": "Craft check: tiers, what each currency can add, and the odds",
+    "web_craft_check": "Craft check in the browser (poe.dagthom.as)",
     "corrupted": "Corrupted",
     "not_corrupted": "Not Corrupted",
     "twice_corrupted": "Twice Corrupted",

@@ -1,0 +1,10 @@
+Item Class: Two Hand Swords
+Rarity: Unique
+Agnar
+Vampiric Longsword
+--------
+Physical Damage: 80-140
+--------
+Item Level: 71
+--------
+Unidentified

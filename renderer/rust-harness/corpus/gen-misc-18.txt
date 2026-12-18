@@ -1,0 +1,7 @@
+Item Class: Unknown Things
+Rarity: Legendary
+Vaal Cuirass
+--------
+Armour: 600
+--------
+Item Level: 80

@@ -1,0 +1,14 @@
+Item Class: Jewels
+Rarity: Unique
+Against the Darkness
+Time-Lost Diamond
+--------
+Limited to: 1
+Radius: Medium
+--------
+Item Level: 80
+--------
+{ Unique Modifier }
+Only affects Passives in Very Large Ring
+{ Unique Modifier }
+Notable Passive Skills in Radius also grant +3(2-4) to Spirit

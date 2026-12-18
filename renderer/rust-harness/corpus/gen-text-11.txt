@@ -1,0 +1,29 @@
+Item Class: Body Armours
+Rarity: Rare
+Dragon Shell
+Vaal Cuirass
+--------
+Armour: 684
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life (crafted)
+{ Suffix Modifier "of the Titan" (Tier: 2) — Attribute }
++30(28-30) to Strength (desecrated)
+{ Suffix Modifier "of the Fox" }
++30(28-30) to Dexterity (implicit)
+{ Suffix Modifier "of the Sage" }
++30(28-30) to Intelligence (enchant)
+{ Suffix Modifier "of Scourge" }
++30(28-30)% to Fire Resistance (scourge)
+{ Suffix Modifier "of Rune" }
++30(28-30)% to Cold Resistance (rune)
+{ Suffix Modifier "of Added Rune" }
++30(28-30)% to Lightning Resistance (added rune)
+{ Fractured Crafted Suffix Modifier "of Both" }
++30(28-30)% to Chaos Resistance
+{ Desecrated Fractured Suffix Modifier "of Both" }
++152(131-181) to Stun Threshold
+{ Crafted Desecrated Prefix Modifier "of Both" }
++50(45-54) to maximum Mana

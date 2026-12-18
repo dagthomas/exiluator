@@ -1,0 +1,5 @@
+Item Class: Vault Keys
+Rarity: Unique
+Zarokh's Reliquary Key: Temporalis
+--------
+Item Level: 83

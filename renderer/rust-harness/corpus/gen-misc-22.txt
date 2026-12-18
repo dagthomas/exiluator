@@ -1,0 +1,5 @@
+Item Class: Rings
+Rarity: Magic
+Blue Sapphire Ring of the Ruby
+--------
+Item Level: 65

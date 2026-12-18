@@ -1,0 +1,7 @@
+Item Class: Body Armours
+Rarity: Normal
+Blighted Vaal Cuirass
+--------
+Armour: 600
+--------
+Item Level: 71

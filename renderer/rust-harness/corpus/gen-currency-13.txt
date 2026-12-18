@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Flesh Catalyst
+--------
+Stack Size: 17/50
+--------
+Adds quality that enhances Life modifiers on a Ring or Amulet
+--------
+Right click this item then left click an item to apply it.

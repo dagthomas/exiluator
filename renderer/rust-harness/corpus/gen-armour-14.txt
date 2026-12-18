@@ -1,0 +1,20 @@
+Item Class: Gloves
+Rarity: Rare
+Soul Hold
+Stocky Mitts
+--------
+Armour: 20
+--------
+Sockets: S
+--------
+Item Level: 12
+--------
+8% increased Curse Magnitudes (rune)
+--------
+{ Prefix Modifier "Glinting" (Tier: 9) — Damage, Physical, Attack }
+Adds 2(1-2) to 4(4-5) Physical Damage to Attacks
+{ Suffix Modifier "of Skill" (Tier: 1) — Attack, Speed }
+6(5-7)% increased Attack Speed
+(Leech recovers based on your other maximum recovery limits)
+{ Suffix Modifier "of Nonsense" (Tier: 1) }
+This stat line does not exist anywhere

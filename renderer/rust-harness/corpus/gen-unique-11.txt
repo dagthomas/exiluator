@@ -1,0 +1,17 @@
+Item Class: Two Hand Swords
+Rarity: Unique
+Agnar
+Runemastered Vampiric Longsword
+--------
+Physical Damage: 80-140
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.30
+--------
+Sockets: S S
+--------
+Item Level: 80
+--------
+16% increased Physical Damage (rune)
+--------
+{ Unique Modifier — Damage, Physical, Attack }
+150(120-160)% increased Physical Damage

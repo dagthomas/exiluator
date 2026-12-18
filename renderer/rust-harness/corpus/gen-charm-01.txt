@@ -1,0 +1,15 @@
+Item Class: Charms
+Rarity: Normal
+Ruby Charm
+--------
+Lasts 4.00 Seconds
+Consumes 40 of 40 Charges on use
+Currently has 40 Charges
++25% to Fire Resistance
+--------
+Requires: Level 5
+--------
+Item Level: 12
+--------
+{ Implicit Modifier }
+Used when you take Fire damage from a Hit

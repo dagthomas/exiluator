@@ -1,0 +1,10 @@
+Item Class: Body Armours
+Rarity: Magic
+Feathered Robe of the Whelpling
+--------
+Energy Shield: 28
+--------
+Item Level: 4
+--------
+{ Suffix Modifier "of the Whelpling" (Tier: 1) — Elemental, Fire, Resistance }
++8(6-10)% to Fire Resistance

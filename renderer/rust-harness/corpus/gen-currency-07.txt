@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Perfect Orb of Transmutation
+--------
+Stack Size: 7/40
+--------
+Upgrades a Normal item to a Magic item with 1 modifier, with a minimum Modifier Level of 70
+--------
+Right click this item then left click an item to apply it.

@@ -1,0 +1,9 @@
+Item Class: Body Armours
+Rarity: Normal
+Rusted Cuirass
+--------
+Armour: 45
+--------
+Requires: 10 Str
+--------
+Item Level: 3

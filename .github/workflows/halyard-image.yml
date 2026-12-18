@@ -1,0 +1,39 @@
+# halyard: build the poe.dagthom.as image and push it to GHCR on every push to main that
+# touches the site. Kargo (kargo-exiluator) sees the new SHA tag and promotes it to prod in
+# github.com/dagthomas/halyard. Do not add a `latest` tag; deploys are pinned to a commit.
+name: halyard image
+on:
+  push:
+    branches: [main]
+    paths:
+      - rust/craft/**
+      - rust/craft-web/**
+      - rust/price-ui/assets/**
+      - rust/assets/exiluator.png
+      - rust-toolchain.toml
+      - .github/workflows/halyard-image.yml
+  workflow_dispatch: {}
+permissions: { contents: read, packages: write }
+concurrency:
+  group: halyard-image-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: rust/craft-web/Dockerfile
+          push: true
+          tags: ghcr.io/dagthomas/exiluator:${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          cache-from: type=gha,scope=exiluator
+          cache-to: type=gha,mode=max,scope=exiluator

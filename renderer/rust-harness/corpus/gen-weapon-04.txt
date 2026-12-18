@@ -1,0 +1,17 @@
+Item Class: Crossbows
+Rarity: Magic
+Varnished Crossbow of the Marksman
+--------
+Physical Damage: 12-48
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.65
+Reload Time: 0.80
+--------
+Sockets: S S
+--------
+Item Level: 14
+--------
+Adds 26 to 32 Fire Damage (rune)
+--------
+{ Suffix Modifier "of the Marksman" (Tier: 4) — Attack }
++92(85-123) to Accuracy Rating

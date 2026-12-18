@@ -1,0 +1,17 @@
+Item Class: Body Armours
+Rarity: Rare
+Golem Coat
+Abyssal Cuirass
+--------
+Armour: 570
+--------
+Sockets: S S 
+--------
+Item Level: 80
+--------
++14% to Lightning Resistance (rune)
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life
+--------
+Corrupted

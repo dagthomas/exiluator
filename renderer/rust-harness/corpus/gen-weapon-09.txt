@@ -1,0 +1,23 @@
+Item Class: Spears
+Rarity: Rare
+Wrath Barb
+War Spear
+--------
+Physical Damage: 18-33
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.60
+--------
+Requires: Level 21, 22 Str, 39 Dex
+--------
+Sockets: S
+--------
+Item Level: 25
+--------
+Grants Skill: Spear Throw
+--------
++90 to Accuracy Rating (rune)
+--------
+{ Prefix Modifier "Humming" (Tier: 10) — Damage, Elemental, Lightning, Attack }
+Adds 1 to 12(10-15) Lightning Damage
+{ Suffix Modifier "of the Fox" (Tier: 7) — Attribute }
++12(9-12) to Dexterity

@@ -1,0 +1,20 @@
+Item Class: Helmets
+Rarity: Rare
+Vengeance Crest
+Zealot Crown
+--------
+Armour: 143
+Energy Shield: 41
+--------
+Requires: Level 75, 59 Str, 59 Int
+--------
+Sockets: S
+--------
+Item Level: 80
+--------
++50 to all Attributes (rune)
+--------
+{ Prefix Modifier "Robust" (Tier: 8) — Life }
++61(55-69) to maximum Life
+{ Suffix Modifier "of the Drought" (Tier: 4) — Elemental, Fire, Resistance }
++24(21-25)% to Fire Resistance

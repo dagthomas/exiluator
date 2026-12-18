@@ -1,0 +1,16 @@
+Item Class: Staves
+Rarity: Rare
+Soul Cry
+Ashen Staff
+--------
+Requires: Level 78, 163 Int
+--------
+Sockets: S S 
+--------
+Item Level: 80
+--------
++45 to maximum Energy Shield (rune)
+20% increased Critical Hit Chance for Spells (rune)
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life

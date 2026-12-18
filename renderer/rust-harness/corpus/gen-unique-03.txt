@@ -1,0 +1,16 @@
+Item Class: Helmets
+Rarity: Unique
+Greymake
+Brimmed Helm
+--------
+Armour: 100
+--------
+Sockets: S S S
+--------
+Item Level: 60
+--------
++50 to all Attributes (rune)
++60 to maximum Life (rune)
+--------
+{ Unique Modifier }
++10(8-12) to all Attributes per Socket filled

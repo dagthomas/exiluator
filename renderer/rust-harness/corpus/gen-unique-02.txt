@@ -1,0 +1,15 @@
+Item Class: Body Armours
+Rarity: Unique
+Atziri's Splendour
+Runemastered Sacrificial Regalia
+--------
+Armour: 300 (augmented)
+--------
+Sockets: S S S S S S
+--------
+Item Level: 84
+--------
+{ Unique Modifier — Life }
++90(70-100) to maximum Life
+--------
+Corrupted

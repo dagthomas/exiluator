@@ -1,0 +1,16 @@
+Item Class: Body Armours
+Rarity: Magic
+Hale Sacrificial Regalia
+--------
+Armour: 139
+Evasion Rating: 127
+Energy Shield: 48
+--------
+Requires: Level 65, 46 Str, 46 Dex, 46 Int
+--------
+Sockets: S
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Hale" (Tier: 12) — Life }
++18(10-19) to maximum Life

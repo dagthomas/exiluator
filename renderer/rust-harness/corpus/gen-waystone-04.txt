@@ -1,0 +1,9 @@
+Item Class: Waystones
+Rarity: Rare
+Waystone (Tier 16)
+--------
+Revives Available: 0
+--------
+Item Level: 82
+--------
+Unidentified

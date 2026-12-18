@@ -1,0 +1,12 @@
+Item Class: Gloves
+Rarity: Unique
+Painter's Servant
+Stocky Mitts
+--------
+Armour: 20
+--------
+Item Level: 33
+--------
+{ Unique Modifier }
+75(50-100)% increased Rarity of Items found
+Your other Modifiers to Rarity of Items found do not apply

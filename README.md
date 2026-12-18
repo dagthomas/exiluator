@@ -1,50 +1,75 @@
-# ![Perfect Jewelers Orb](./renderer/public/images/jeweler.png) Exiled Exchange 2
+# ![Exiluator](./rust/assets/exiluator.png) Exiluator
 
-[![GitHub Downloads (specific asset, latest release)](https://img.shields.io/github/downloads/kvan7/exiled-exchange-2/latest/Exiled-Exchange-2-Setup-1.0.101.exe?style=plastic&link=https%3A%2F%2Ftooomm.github.io%2Fgithub-release-stats%2F%3Fusername%3Dkvan7%26repository%3DExiled-Exchange-2)](https://tooomm.github.io/github-release-stats/?username=kvan7&repository=Exiled-Exchange-2)
-[![GitHub Tag](https://img.shields.io/github/v/tag/kvan7/exiled-exchange-2?style=plastic&label=latest%20version)](https://github.com/Kvan7/Exiled-Exchange-2/releases/latest)
-[![GitHub commits since latest release (branch)](https://img.shields.io/github/commits-since/kvan7/exiled-exchange-2/latest/dev?style=plastic)](https://github.com/Kvan7/Exiled-Exchange-2/commits/dev/)
-[![Translation status](https://translate.codeberg.org/widget/exiled-exchange-2/svg-badge.svg)](https://translate.codeberg.org/engage/exiled-exchange-2/)
+A Path of Exile 2 overlay for price checking and crafting. It's a fork of
+[Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2) (itself a fork of
+[Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade)). The Electron main process
+is replaced by a Rust app, with native price and craft windows.
 
-Path of Exile 2 overlay program for price checking items, among many other loved features.
+- **Download:** [exiluator.exe](https://github.com/dagthomas/exiluator/releases/latest/download/exiluator.exe)
+  (Windows). It updates itself.
+- **Craft check in the browser:** [poe.dagthom.as](https://poe.dagthom.as)
 
-Fork of [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade).
+## What it does
 
-The ONLY official download sites are <https://kvan7.github.io/Exiled-Exchange-2/download> or <https://github.com/Kvan7/Exiled-Exchange-2/releases>, any other locations are not official and may be malicious.
+- **Price check** (Ctrl+D): the hovered item's price from the official trade site, in a native
+  window you can pin, move and make see-through. Click a modifier to switch it on or off in
+  the search; click a value to use it as the minimum.
+- **Craft check** (Ctrl+Alt+V): what every currency would do to the hovered item, with the
+  odds of each modifier from real spawn weights:
+  - every orb at each grade (Greater, Perfect), essences (all tiers), omens, abyssal bones,
+    reforging (Crimson Iron, Sanguar Resin…), the Orb of Chance and its uniques;
+  - quality currencies, catalysts, fluxes, sockets, runes, soul cores and idols;
+  - each modifier's tiers with the chance of each one;
+  - **targets**: mark the modifiers you want, and it shows the chance per use and roughly how
+    many uses that takes.
+- **Craft check in the browser** (Ctrl+Alt+B): the same craft check on
+  [poe.dagthom.as](https://poe.dagthom.as), in a link you can share. The item travels in the
+  link after `#`, so the server never sees it. You can also paste an item there.
+- Everything else from Exiled Exchange 2: item info, map checks, stash search, chat commands
+  (`/hideout` on F5)…
 
-## Moving from POE1/Awakened PoE Trade
+The default hotkeys are listed in Settings → Hotkeys, where you can change them.
 
-1. Download latest release from [releases](https://github.com/Kvan7/exiled-exchange-2/releases)
-2. Run installer
-3. Run Exiled Exchange 2
-4. Launch PoE2 to generate correct files
-5. Quit PoE2 and EE2 after seeing the banner popup that EE2 loaded
-6. Copy `apt-data` from `%APPDATA%\awakened-poe-trade` to `%APPDATA%\exiled-exchange-2` to copy your previous settings
-  - Resulting directory structure should look like this:
-  - `%APPDATA%\exiled-exchange-2\apt-data\`
-    - `config.json`
-7. Edit `config.json` and change the value of "windowTitle": "Path of Exile" to instead be "Path of Exile 2", otherwise it will open only for poe1
-8. Start Exiled Exchange 2 and PoE2
+## Install
 
-## FAQ
+1. Download [exiluator.exe](https://github.com/dagthomas/exiluator/releases/latest/download/exiluator.exe)
+   and put it in a folder of its own.
+2. Run it. It sits in the tray; press Shift+Space in game for the overlay and its settings.
+3. Updates come by themselves: the app checks a little after starting and then every six
+   hours. When one is in place, the tray menu shows "Restart to update".
 
-<https://kvan7.github.io/Exiled-Exchange-2/faq>
+Updates are signed: the app only takes an exe signed with the project's release key.
 
-## Tool showcase
+## Building
 
-| Gem                                                | Rare                                                 | Unique                                                   | Currency                                                     |
-| -------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------ |
-| ![Gem Check](./docs/reference-images/GemCheck.png) | ![Rare Check](./docs/reference-images/RareCheck.png) | ![Unique Check](./docs/reference-images/UniqueCheck.png) | ![Currency Check](./docs/reference-images/CurrencyCheck.png) |
+You need Rust (the version is pinned in `rust-toolchain.toml`), Node.js and Windows.
 
-### Development
+```
+cd renderer && npm ci && npx vite build     # the web UI, embedded in the exe
+cd rust/app && cargo build --release        # rust/app/target/release/poepricecheck.exe
+```
 
-See [DEVELOPING.md](./DEVELOPING.md)
+| Folder | What |
+|---|---|
+| `rust/app` | The app: tray, overlay window (WebView2), hotkeys, clipboard, the local server, the updater |
+| `rust/price-ui` | The native price and craft windows (GPUI), run from the same exe |
+| `rust/craft` | The crafting rules and odds |
+| `rust/craft-web` | The craft check compiled to WebAssembly, and the page at poe.dagthom.as |
+| `renderer` | The overlay's web UI (Vue), from Exiled Exchange 2 |
+| `rust/tools/release.mjs` | Releases: builds, signs and publishes an update |
 
-### Acknowledgments
+[CLAUDE.md](CLAUDE.md) explains how to update the game data and icons after a patch, how to
+release, and how the site is deployed.
 
-- [awakened-poe-trade](https://github.com/SnosMe/awakened-poe-trade)
-- [libuiohook](https://github.com/kwhat/libuiohook)
-- [RePoE](https://github.com/brather1ng/RePoE)
-- [poeprices.info](https://www.poeprices.info/)
-- [poe.ninja](https://poe.ninja/)
+## Data and credits
 
-![graph](https://i.imgur.com/MATqhv7.png)
+- Item data from [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2), modifier
+  data from [RePoE](https://repoe-fork.github.io/poe2/), spawn weights from
+  [poe2db](https://poe2db.tw).
+- Game icons are the art of Grinding Gear Games. This project is not affiliated with or
+  endorsed by Grinding Gear Games.
+- Fonts: Archivo Black, Instrument Serif and Space Mono (SIL Open Font License).
+
+## License
+
+MIT, as the projects it comes from: see [LICENSE](LICENSE).

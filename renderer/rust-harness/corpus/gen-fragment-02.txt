@@ -1,0 +1,7 @@
+Item Class: Map Fragments
+Rarity: Currency
+Idol of Estazunti
+--------
+Stack Size: 1/1
+--------
+Used at the Altar of Sacrifice.

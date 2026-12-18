@@ -1,0 +1,20 @@
+Item Class: Boots
+Rarity: Rare
+Gale Stride
+Embossed Boots
+--------
+Evasion Rating: 80
+--------
+Item Level: 33
+--------
+Grants Skill: Level 12 Decompose
+--------
+{ Implicit Modifier }
++25 to Spirit
+--------
+{ Prefix Modifier "Agile" }
+35(30-40)% increased Evasion Rating
+{ Prefix Modifier "Shade's" }
++45(40-50) to Evasion Rating
+{ Suffix Modifier "of Finding" }
+15(10-20)% increased Rarity of Items found

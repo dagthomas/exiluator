@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Gemcutter's Prism
+--------
+Stack Size: 4/20
+--------
+Improves the quality of a Skill Gem
+--------
+Right click this item then left click an item to apply it.

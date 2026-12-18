@@ -1,0 +1,18 @@
+Item Class: Shields
+Rarity: Rare
+Rune Refuge
+Wayward Crest Shield
+--------
+Block chance: 25%
+Armour: 80
+Energy Shield: 23
+Runic Ward: 55
+--------
+Requires: Level 30, 20 (augmented) Str, 20 Int
+--------
+Item Level: 31
+--------
+{ Prefix Modifier "Warded" (Tier: 2) }
++25(20-30) to maximum Runic Ward
+{ Suffix Modifier "of Brawn" }
++8 to Strength

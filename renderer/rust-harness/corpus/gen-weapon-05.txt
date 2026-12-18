@@ -1,0 +1,23 @@
+Item Class: Quarterstaves
+Rarity: Rare
+Agony Pole
+Aegis Quarterstaff
+--------
+Physical Damage: 58-97
+Critical Hit Chance: 10.00%
+Attacks per Second: 1.40
+--------
+Requires: Level 79, 86 Dex, 86 Int
+--------
+Sockets: S S
+--------
+Item Level: 81
+--------
++12% to Block chance (implicit)
+--------
+Leeches 12% of Physical Damage as Life (rune)
+--------
+{ Prefix Modifier "Cruel" (Tier: 3) — Damage, Physical, Attack }
+120(110-134)% increased Physical Damage
+{ Suffix Modifier "of the Assassin" (Tier: 2) — Critical }
++4.11(3.81-4.4)% to Critical Hit Chance

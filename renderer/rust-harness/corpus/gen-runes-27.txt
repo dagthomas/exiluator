@@ -1,0 +1,7 @@
+Item Class: Body Armours
+Rarity: Normal
+Abyssal Cuirass
+--------
+Armour: 570
+--------
+Item Level: 80

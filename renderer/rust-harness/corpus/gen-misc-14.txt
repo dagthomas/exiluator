@@ -1,0 +1,20 @@
+Item Class: Amulets
+Rarity: Rare
+Rapture Loop
+Gold Amulet
+--------
+Item Level: 76
+--------
+{ Prefix Modifier "Robust" (Tier: 8) — Life }
++61(55—69) to maximum Life
+{ Suffix Modifier "of Negation" }
+-5(-10-10)% to Fire Resistance
+{ Suffix Modifier "of Plus" }
++5(-10-10)% to Cold Resistance
+{ Suffix Modifier "of Lightning" }
+13(10–15)% to Lightning Resistance
+{ Suffix Modifier "of Mana" }
+30(25-35)% reduced Mana Regeneration Rate
+30(25-35)% increased Light Radius
+{ Suffix Modifier "of Zero" }
+0(0-5)% increased Cast Speed

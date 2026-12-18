@@ -1,0 +1,9 @@
+Item Class: Augment
+Rarity: Currency
+Legacy of Greymake
+--------
+Stack Size: 3/10
+--------
+Helmet: +50 to all Attributes
+--------
+Place into an empty Augment Socket in a Martial Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other socketable items.

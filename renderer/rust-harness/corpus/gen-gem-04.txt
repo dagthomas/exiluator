@@ -1,0 +1,12 @@
+Item Class: Skill Gems
+Rarity: Gem
+Lightning Arrow
+--------
+Attack, AoE, Projectile, Lightning, Chaining
+Level: 19
+Mana Cost: 31
+Attack Damage: 152%
+--------
+Sockets: W-G-G-G-G
+--------
+Note: ~b/o 2 divine

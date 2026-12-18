@@ -1,0 +1,284 @@
+{
+ "RARITY_NORMAL": "Normal",
+ "RARITY_MAGIC": "Magique",
+ "RARITY_RARE": "Rare",
+ "RARITY_UNIQUE": "Unique",
+ "RARITY_GEM": "Gemme",
+ "RARITY_CURRENCY": "Objet monétaire",
+ "RARITY_DIVCARD": "Carte divinatoire",
+ "RARITY_QUEST": "Quête",
+ "MAP_TIER": "Carte Palier: ",
+ "RARITY": "Rareté: ",
+ "ITEM_CLASS": "Classe d'objet: ",
+ "ITEM_LEVEL": "Niveau de l'objet: ",
+ "CORPSE_LEVEL": "Cadavre Niveau: ",
+ "TALISMAN_TIER": "Palier de Talisman: ",
+ "GEM_LEVEL": "Niveau: ",
+ "STACK_SIZE": "Taille de l'ensemble: ",
+ "SOCKETS": "Châsses: ",
+ "QUALITY": "Qualité: ",
+ "PHYSICAL_DAMAGE": "Dégâts Physiques: ",
+ "ELEMENTAL_DAMAGE": "Dégâts Élémentaires: ",
+ "LIGHTNING_DAMAGE": "Dégâts de foudre: ",
+ "COLD_DAMAGE": "Dégâts de froid: ",
+ "FIRE_DAMAGE": "Dégâts de feu: ",
+ "CRIT_CHANCE": "Chances de Touche critique: ",
+ "ATTACK_SPEED": "Attaques par seconde: ",
+ "ARMOUR": "Armure: ",
+ "EVASION": "Score d'Évasion: ",
+ "ENERGY_SHIELD": "Bouclier d'énergie: ",
+ "RUNIC_WARD": "Sauvegarde runique: ",
+ "BLOCK_CHANCE": "Chances de Blocage: ",
+ "CORRUPTED": "Corrompu",
+ "INFLUENCE_SHAPER": "Objet du Façonneur",
+ "INFLUENCE_ELDER": "Objet de l'Ancien",
+ "INFLUENCE_CRUSADER": "Objet du Croisé",
+ "INFLUENCE_HUNTER": "Objet du Chasseur",
+ "INFLUENCE_REDEEMER": "Objet de la Rédemptrice",
+ "INFLUENCE_WARLORD": "Objet du Seigneur de guerre",
+ "SECTION_SYNTHESISED": "Objet synthétisé",
+ "VEILED_PREFIX": "Préfixe profané",
+ "VEILED_SUFFIX": "Suffixe profané",
+ "METAMORPH_HELP": "Mélangez-le avec quatre autres échantillons différents dans le Laboratoire de Tane.",
+ "BEAST_HELP": "Effectuez un clic droit pour l'ajouter à votre Bestiaire.",
+ "VOIDSTONE_HELP": "Enchâssez cet objet dans votre Atlas afin d'augmenter le palier de toutes les Cartes.",
+ "CANNOT_USE_ITEM": "Vous ne pouvez pas utiliser cet objet ; ses stats sont ignorées.",
+ "AREA_LEVEL": "Niveau de la zone : ",
+ "HEIST_WINGS_REVEALED": "Ailes révélées: ",
+ "HEIST_TARGET": "Objectif du Casse : ",
+ "HEIST_BLUEPRINT_ENCHANTS": "Armement enchanté",
+ "HEIST_BLUEPRINT_TRINKETS": "Babioles de voleur ou Objets monétaires",
+ "HEIST_BLUEPRINT_GEMS": "Gemmes inhabituelles",
+ "HEIST_BLUEPRINT_REPLICAS": "Répliques ou Objets expérimentaux",
+ "MIRRORED": "Reflété",
+ "PREFIX_MODIFIER": "Préfixe : «",
+ "SUFFIX_MODIFIER": "Suffixe : «",
+ "IMPLICIT_MODIFIER": "Modificateur Implicite",
+ "ENCHANT_MODIFIER": "Amélioration",
+ "CORRUPTED_MODIFIER": "Amélioration de Corruption",
+ "CRAFTED_MODIFIER": "Artisanat",
+ "FRACTURED_MODIFIER": "Fissuré",
+ "DESECRATED_MODIFIER": "Profané",
+ "UNSCALABLE_VALUE": " — Valeur fixe",
+ "CORRUPTED_IMPLICIT": "Amélioration de Corruption",
+ "INCURSION_OPEN": "Salles ouvertes :",
+ "INCURSION_OBSTRUCTED": "Salles obstruées :",
+ "ELDRITCH_MOD_R1": "Mineur",
+ "ELDRITCH_MOD_R2": "Majeur",
+ "ELDRITCH_MOD_R3": "Majestueux",
+ "ELDRITCH_MOD_R4": "Exceptionnel",
+ "ELDRITCH_MOD_R5": "Exquis",
+ "ELDRITCH_MOD_R6": "Parfait",
+ "SENTINEL_CHARGE": "Charge : ",
+ "FOIL_UNIQUE": "Unique en version surbrillante",
+ "UNMODIFIABLE": "Non modifiable",
+ "REQUIREMENTS": "Prérequis:",
+ "CHARM_SLOTS": "Emplacements de Charmes: ",
+ "BASE_SPIRIT": "Esprit: ",
+ "PRICE_NOTE": "Commentaire: ",
+ "WAYSTONE_TIER": "Palier de Pierre de téléportation: ",
+ "TIMELESS_RADIUS": "Rayon: ",
+ "REQUIRES": "Prérequis : ",
+ "TIMELESS_SMALL_PASSIVES": "Les Talents Mineurs dans le Rayon octroient également {0}",
+ "TIMELESS_NOTABLE_PASSIVES": "Les Talents éminents dans le Rayon octroient également {0}",
+ "GRANTS_SKILL": "Octroie l'Aptitude: ",
+ "RELOAD_SPEED": "Temps de Rechargement: ",
+ "FRACTURED_ITEM": "Objet fissuré",
+ "SANCTIFIED": "Sanctifié",
+ "HYPHEN": "-",
+ "WAYSTONE_REVIVES": "Résurrections disponibles: ",
+ "WAYSTONE_PACK_SIZE": "Taille des Groupes: ",
+ "WAYSTONE_MAGIC_MONSTERS": "Monstres magiques: ",
+ "WAYSTONE_RARE_MONSTERS": "Monstres rares: ",
+ "WAYSTONE_DROP_CHANCE": "Chances de trouver des Pierres de téléportation: ",
+ "WAYSTONE_RARITY": "Rareté des objets: ",
+ "WAYSTONE_MONSTER_RARITY": "Rareté des Monstres: ",
+ "WAYSTONE_EFFECTIVENESS": "Efficacité des Monstres: ",
+ "DOUBLE_CORRUPTED": "Double Corruption",
+ "UNIQUE_MODIFIER": "Modificateur d'Objet unique",
+ "VAAL_UNIQUE_MODIFIER": "Modificateur vaal unique",
+ "TRIAL_COUNT": "Nombre d'Épreuves: ",
+ "ULTIMATUM_VICTORIOUS": "Victorieux",
+ "ULTIMATUM_COWARDLY": "Lâche",
+ "ULTIMATUM_DEADLY": "Mortel",
+ "LIFE_TAG": "Vie",
+ "MANA_TAG": "Mana",
+ "ARMOUR_TAG": "Armure",
+ "EVASION_TAG": "Évasion",
+ "ENERGY_SHIELD_TAG": "Bouclier d'énergie",
+ "PHYSICAL_TAG": "Physique",
+ "FIRE_TAG": "Feu",
+ "COLD_TAG": "Froid",
+ "LIGHTNING_TAG": "Foudre",
+ "CHAOS_TAG": "Chaos",
+ "ATTACK_TAG": "Attaque",
+ "CASTER_TAG": "Lanceur de sorts",
+ "SPEED_TAG": "Vitesse",
+ "ATTRIBUTE_TAG": "Attribut",
+ "MINION_TAG": "Créature",
+ "SHAPER_MODS": [
+  "of Shaping",
+  "The Shaper's"
+ ],
+ "ELDER_MODS": [
+  "of the Elder",
+  "The Elder's"
+ ],
+ "CRUSADER_MODS": [
+  "Crusader's",
+  "of the Crusade"
+ ],
+ "HUNTER_MODS": [
+  "Hunter's",
+  "of the Hunt"
+ ],
+ "REDEEMER_MODS": [
+  "Redeemer's",
+  "of Redemption"
+ ],
+ "WARLORD_MODS": [
+  "Warlord's",
+  "of the Conquest"
+ ],
+ "DELVE_MODS": [
+  "Subterranean",
+  "of the Underground"
+ ],
+ "VEILED_MODS": [
+  "Chosen",
+  "of the Order"
+ ],
+ "INCURSION_MODS": [
+  "Guatelitzi's",
+  "Xopec's",
+  "Topotante's",
+  "Tacati's",
+  "Matatl's",
+  "of Matatl",
+  "Citaqualotl's",
+  "of Citaqualotl",
+  "of Tacati",
+  "of Guatelitzi",
+  "of Puhuarte"
+ ],
+ "ITEM_SUPERIOR": {
+  "regex": "^(.*) (?:supérieur|supérieure|supérieurs|supérieures)$",
+  "flags": ""
+ },
+ "ITEM_EXCEPTIONAL": {
+  "regex": "^(?:Exceptionnel|Exceptionnelle|Exceptionnels|Exceptionnelles) (.*)$",
+  "flags": ""
+ },
+ "MAP_BLIGHTED": {
+  "regex": "^(.*) infestée$",
+  "flags": ""
+ },
+ "MAP_BLIGHT_RAVAGED": {
+  "regex": "^(.*) ravagée par l'Infestation$",
+  "flags": ""
+ },
+ "ITEM_SYNTHESISED": {
+  "regex": "^(.*) (?:synthétisé|synthétisée|synthétisés|synthétisées)$",
+  "flags": ""
+ },
+ "FLASK_CHARGES": {
+  "regex": "^Contient actuellement \\d+ charges$",
+  "flags": ""
+ },
+ "METAMORPH_BRAIN": {
+  "regex": "^.* Brain$",
+  "flags": ""
+ },
+ "METAMORPH_EYE": {
+  "regex": "^.* Eye$",
+  "flags": ""
+ },
+ "METAMORPH_LUNG": {
+  "regex": "^.* Lung$",
+  "flags": ""
+ },
+ "METAMORPH_HEART": {
+  "regex": "^.* Heart$",
+  "flags": ""
+ },
+ "METAMORPH_LIVER": {
+  "regex": "^.* Liver$",
+  "flags": ""
+ },
+ "QUALITY_ANOMALOUS": {
+  "regex": "^(.*) (?:anormal|anormale|anormaux|anormales)$",
+  "flags": ""
+ },
+ "QUALITY_DIVERGENT": {
+  "regex": "^(.*) (?:divergent|divergente|divergents|divergentes)$",
+  "flags": ""
+ },
+ "QUALITY_PHANTASMAL": {
+  "regex": "^(.*) (?:fantasmatique|fantasmatique|fantasmatiques|fantasmatiques)$",
+  "flags": ""
+ },
+ "MODIFIER_LINE": {
+  "regex": "^(?<type>[^\"]+)(?:\\s+«(?<name>[^»]*)»)?(?:\\s*\\(Palier : (?<tier>\\d+)\\))?(?:\\s*\\(Rang : (?<rank>\\d+)\\))?$",
+  "flags": ""
+ },
+ "MODIFIER_INCREASED": {
+  "regex": "^Augmentation : (.*)%$",
+  "flags": ""
+ },
+ "EATER_IMPLICIT": {
+  "regex": "^Implicite du Mangeur de mondes \\((?<rank>.+)\\)$",
+  "flags": ""
+ },
+ "EXARCH_IMPLICIT": {
+  "regex": "^Implicite de l'Exarque ardent \\((?<rank>.+)\\)$",
+  "flags": ""
+ },
+ "CHAT_SYSTEM": {
+  "regex": "^: (?<body>.+)$",
+  "flags": ""
+ },
+ "CHAT_TRADE": {
+  "regex": "^\\$(?:<(?<guild_tag>.+?)> )?(?<char_name>.+?): (?<body>.+)$",
+  "flags": ""
+ },
+ "CHAT_GLOBAL": {
+  "regex": "^#(?:<(?<guild_tag>.+?)> )?(?<char_name>.+?): (?<body>.+)$",
+  "flags": ""
+ },
+ "CHAT_PARTY": {
+  "regex": "^%(?:<(?<guild_tag>.+?)> )?(?<char_name>.+?): (?<body>.+)$",
+  "flags": ""
+ },
+ "CHAT_GUILD": {
+  "regex": "^&(?:<(?<guild_tag>.+?)> )?(?<char_name>.+?): (?<body>.+)$",
+  "flags": ""
+ },
+ "CHAT_WHISPER_TO": {
+  "regex": "^@À (?<char_name>.+?): (?<body>.+)$",
+  "flags": ""
+ },
+ "CHAT_WHISPER_FROM": {
+  "regex": "^@De (?:<(?<guild_tag>.+?)> )?(?<char_name>.+?): (?<body>.+)$",
+  "flags": ""
+ },
+ "CHAT_WEBTRADE_GEM": {
+  "regex": "^level (?<gem_lvl>\\d+) (?<gem_qual>\\d+)% (?<gem_name>.+)$",
+  "flags": ""
+ },
+ "LOG_LEVEL_UP": {
+  "regex": "^(?<char_name>.*) \\((?<char_class>.*)\\) vient de passer au niveau (?<level>\\d+).$",
+  "flags": ""
+ },
+ "LOG_ZONE_GEN": {
+  "regex": "^Generating level (?<area_level>\\d+) area \"(?<zone>.*)\" with seed (?<seed>\\d+)$",
+  "flags": ""
+ },
+ "REQUIRES_LINE": {
+  "regex": "^Prérequis : \\s*(?:Niveau[^\\d,]*(?<level>\\d+))?\\D*(?:(?<str>\\d+)[^\\d,]*(Force|For))?\\D*(?:(?<dex>\\d+)[^\\d,]*(Dextérité|Dex))?\\D*(?:(?<int>\\d+)[^\\d,]*(Intelligence|Int))?$",
+  "flags": ""
+ },
+ "UNIDENTIFIED": {
+  "regex": "^Non identifié(?:\\s*\\(Palier\\s*(?<tier>\\d+)\\))?$",
+  "flags": ""
+ }
+}

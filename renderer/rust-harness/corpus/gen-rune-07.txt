@@ -1,0 +1,7 @@
+Item Class: Augment
+Rarity: Currency
+Thane Leld's Rune of Spring
+--------
+Requires: Level 65
+--------
+Martial Weapon: Adds 1 to 60 Lightning Damage against Shocked Enemies

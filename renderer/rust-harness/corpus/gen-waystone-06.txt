@@ -1,0 +1,14 @@
+Item Class: Waystones
+Rarity: Rare
+Howling Refuge
+Waystone (Tier 6)
+--------
+Waystone Tier: 6
+Revives Available: 2
+--------
+Item Level: 70
+--------
+Players in Area are 20% Delirious (enchant)
+--------
+{ Prefix Modifier "Armoured" }
+Monsters are Armoured

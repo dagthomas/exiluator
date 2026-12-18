@@ -1,0 +1,67 @@
+[package]
+name = "poepricecheck"
+# Tracks the version of the original app this port follows (main/package.json).
+version = "1.0.101"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Rust shell of Exiled Exchange 2: replaces the Electron main process (Windows only)"
+
+[dependencies]
+anyhow = "1"
+arboard = "3"
+axum = { version = "0.8", features = ["ws"] }
+dirs = "6"
+# Checks the signature of an update (update.rs).
+ed25519-dalek = "2"
+futures-util = "0.3"
+hex = "0.4"
+md-5 = "0.11"
+# Deflates the item text for the web craft check's link.
+miniz_oxide = "0.8"
+mime_guess = "2"
+png = "0.18.1"
+# The native price window, run from this same exe as `poepricecheck.exe --price-ui`.
+price-ui = { path = "../price-ui" }
+reqwest = { version = "0.13", default-features = false, features = [
+    "native-tls",
+    "http2",
+    "cookies",
+    "stream",
+    "gzip",
+    "brotli",
+    "deflate",
+    "system-proxy",
+] }
+rust-embed = { version = "8", features = ["include-exclude"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tao = "0.38"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "fs"] }
+tray-icon = "0.28"
+wry = "0.58"
+
+[dependencies.windows]
+version = "0.101"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+lto = true
+strip = true
+
+[build-dependencies]
+embed-resource = "3"
+
+[workspace]

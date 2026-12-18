@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Eagle Heart
+Stellar Amulet
+--------
+Quality (Lightning Modifiers): +20% (augmented)
+--------
+Requires: Level 56
+--------
+Item Level: 80
+--------
+Allocates Flurry (enchant)
+--------
+{ Implicit Modifier — Attribute }
++7(5-7) to all Attributes
+--------
+{ Prefix Modifier "Dictator's" — Spirit }
++45(40-50) to Spirit
+{ Suffix Modifier "of the Rainbow" (Tier: 4) — Elemental, Fire, Cold, Lightning, Resistance }
++9(9-12)% to all Elemental Resistances
+{ Suffix Modifier "of Legerdemain" (Tier: 1) — Gem }
++3 to Level of all Spark Skills

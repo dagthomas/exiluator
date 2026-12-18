@@ -1,0 +1,9 @@
+Item Class: Expedition Logbooks
+Rarity: Normal
+Expedition Logbook
+--------
+Item Level: 70
+--------
+Some Area
+Unknown Faction Name
+Monsters are Evasive (implicit)

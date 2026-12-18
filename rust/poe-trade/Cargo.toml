@@ -1,0 +1,12 @@
+[package]
+name = "poe-trade"
+version = "0.1.0"
+edition = "2024"
+description = "Trade-site query logic of the price check: search bodies and listing display items"
+publish = false
+
+[workspace]
+
+[dependencies]
+regex = { version = "1", default-features = false, features = ["std", "perf", "unicode"] }
+serde_json = { version = "1", features = ["preserve_order"] }

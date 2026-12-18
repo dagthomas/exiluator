@@ -1,0 +1,7 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Prospero's Coin
+--------
+Stack Size: 1/1
+--------
+Item Level: 80

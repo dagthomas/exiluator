@@ -1,0 +1,11 @@
+Item Class: Spears
+Rarity: Normal
+Hardwood Spear
+--------
+Physical Damage: 5-9
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.60
+--------
+Item Level: 2
+--------
+Grants Skill: Spear Throw

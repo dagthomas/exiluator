@@ -1,0 +1,11 @@
+Item Class: Augment
+Rarity: Currency
+Iron Rune
+--------
+Stack Size: 3/10
+--------
+Martial Weapon: 16% increased Physical Damage
+Armour: 16% increased Armour, Evasion and Energy Shield
+Caster: 40% increased Spell Damage
+--------
+Place into an empty Augment Socket in a Martial Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other socketable items.

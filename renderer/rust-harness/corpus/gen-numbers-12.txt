@@ -1,0 +1,17 @@
+Item Class: Amulets
+Rarity: Rare
+Rapture Loop
+Gold Amulet
+--------
+Item Level: 76
+--------
+{ Suffix Modifier "A" }
+Adds 3(2-4) to 7(6-9) Fire damage to Attacks
+{ Suffix Modifier "B" }
+Adds 3 to 7(6-9) Fire damage to Attacks
+{ Suffix Modifier "C" }
+Adds 3(2-4) to 7 Fire damage to Attacks
+{ Suffix Modifier "D" }
+Adds 10 to 5 Fire damage to Attacks
+{ Suffix Modifier "E" }
+Adds 1.5(1-2) to 2.5(2-3) Fire damage to Attacks

@@ -1,0 +1,10 @@
+Item Class: Amulets
+Rarity: Magic
+Gold Amulet
+--------
+Item Level: 50
+--------
+{ Implicit Modifier }
+17(12-20)% increased Rarity of Items found
+--------
+Unidentified

@@ -1,0 +1,7 @@
+Item Class: Rings
+Rarity: Normal
+Synthesised Ruby Ring
+--------
+Item Level: 76
+--------
+Synthesised Item

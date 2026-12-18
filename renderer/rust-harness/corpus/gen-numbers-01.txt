@@ -1,0 +1,16 @@
+Item Class: Talismans
+Rarity: Rare
+Beast Fang
+Familial Talisman
+--------
+Quality: +2,5% (augmented)
+Physical Damage: 123
+Elemental Damage: 1-2-3, 10
+Fire Damage: 5-6, 7-10 (augmented)
+Critical Hit Chance: .5%
+Attacks per Second: 1.2.3
+Reload Time: 1e1
+--------
+Talisman Tier:
+--------
+Item Level: 0x10

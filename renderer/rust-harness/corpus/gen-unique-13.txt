@@ -1,0 +1,15 @@
+Item Class: Wands
+Rarity: Unique
+Runeseeker's Call
+Runic Fork
+--------
+Sockets: S S S S S
+--------
+Item Level: 80
+--------
++1 to Level of all Spell Skills (rune)
+--------
+{ Unique Modifier }
+55(40-60)% increased effect of Socketed Runes
+{ Unique Modifier }
+Only Runes can be Socketed in this item

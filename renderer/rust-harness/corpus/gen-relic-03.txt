@@ -1,0 +1,5 @@
+Item Class: Relics
+Rarity: Normal
+Seal Relic
+--------
+Item Level: 45

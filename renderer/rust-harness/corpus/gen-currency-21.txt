@@ -1,0 +1,7 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Hinekora's Lock
+--------
+Stack Size: 1
+--------
+Allows an item to foresee the result of the next Currency item used on it

@@ -1,0 +1,7 @@
+Item Class: Relics
+Rarity: Magic
+Coffer Relic
+--------
+Item Level: 45
+--------
+Unidentified

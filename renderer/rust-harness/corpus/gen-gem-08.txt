@@ -1,0 +1,8 @@
+Item Class: Support Gems
+Rarity: Gem
+Fan The Flames I
+--------
+Support
+Level: 1
+--------
+Supports any skill.

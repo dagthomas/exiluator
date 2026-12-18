@@ -1,0 +1,17 @@
+Item Class: Shields
+Rarity: Unique
+Mahuxotl's Machination
+Omen Crest Shield
+--------
+Block chance: 25%
+Armour: 80
+Energy Shield: 30
+--------
+Sockets: S S S
+--------
+Item Level: 70
+--------
++13% to Chaos Resistance (rune)
+--------
+{ Unique Modifier }
+Everlasting Sacrifice

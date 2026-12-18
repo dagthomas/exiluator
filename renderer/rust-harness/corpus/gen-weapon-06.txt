@@ -1,0 +1,23 @@
+Item Class: Two Hand Maces
+Rarity: Rare
+Brood Crusher
+Zealot Greathammer
+--------
+Physical Damage: 112-151
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.05
+--------
+Requires: Level 78, 163 Str
+--------
+Sockets: S S
+--------
+Item Level: 79
+--------
+Causes 60% increased Stun Buildup (rune)
+--------
+{ Prefix Modifier "Heavy" (Tier: 7) — Damage, Physical, Attack }
+45(40-49)% increased Physical Damage
+{ Suffix Modifier "of Stunning" (Tier: 2) }
+Causes 31(31-40)% increased Stun Buildup
+{ Suffix Modifier "of Dazing" (Tier: 2) }
+Dazes on Hit

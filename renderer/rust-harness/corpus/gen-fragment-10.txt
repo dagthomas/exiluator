@@ -1,0 +1,7 @@
+Item Class: Wombgifts
+Rarity: Normal
+Lavish Wombgift
+--------
+Item Level: 81
+--------
+Grows into a currency item

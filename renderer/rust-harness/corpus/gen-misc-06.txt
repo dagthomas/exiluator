@@ -1,0 +1,9 @@
+Item Class: Rings
+Rarity: Normal
+Ruby Ring
+--------
+Item Level: 76
+--------
+
+--------
+Note: ~price 1 chaos

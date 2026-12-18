@@ -1,0 +1,6 @@
+Gegenstandsklasse: Ringe
+Seltenheit: Selten
+Qualgriff
+Rubinring
+--------
+Gegenstandsstufe: 76

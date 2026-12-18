@@ -1,0 +1,7 @@
+Item Class: Belts
+Rarity: Normal
+Linen Belt
+--------
+Charm Slots: 1
+--------
+Item Level: 5

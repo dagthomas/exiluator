@@ -1,0 +1,17 @@
+Item Class: Talismans
+Rarity: Rare
+Beast Fang
+Familial Talisman
+--------
+Physical Damage: 40-70
+Critical Hit Chance: 8.00%
+Attacks per Second: 1.20
+--------
+Talisman Tier: 3
+--------
+Sockets: S S
+--------
+Item Level: 65
+--------
+{ Prefix Modifier "Heavy" (Tier: 7) — Damage, Physical, Attack }
+45(40-49)% increased Physical Damage

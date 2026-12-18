@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+[DNT] Not Shown To Players
+--------
+Stack Size: 1/1
+--------
+Hidden
+--------
+Right click this item then left click an item to apply it.

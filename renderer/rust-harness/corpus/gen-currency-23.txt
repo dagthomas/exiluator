@@ -1,0 +1,7 @@
+Item Class: Omen
+Rarity: Currency
+Omen of Dextral Annulment
+--------
+Stack Size: 2/10
+--------
+Unmodifiable

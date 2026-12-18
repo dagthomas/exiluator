@@ -1,0 +1,7 @@
+Item Class: Support Gems
+Rarity: Gem
+Abiding Hex
+--------
+Support, Curse
+Level: 3
+Quality: +5% (augmented)

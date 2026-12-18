@@ -1,0 +1,8 @@
+Item Class: Body Armours
+Rarity: Rare
+Empyrean Jack
+Completely Unknown Garment
+--------
+Armour: 300
+--------
+Item Level: 70

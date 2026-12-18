@@ -1,0 +1,6 @@
+Item Class: Rings
+Rarity: Rare
+Headhunter
+Heavy Belt
+--------
+Item Level: 71

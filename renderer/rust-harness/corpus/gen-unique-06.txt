@@ -1,0 +1,20 @@
+Item Class: Belts
+Rarity: Unique
+Darkness Enthroned
+Fine Belt
+--------
+Charm Slots: 1
+--------
+Sockets: S S
+--------
+Item Level: 80
+--------
++14% to Fire Resistance (rune)
+--------
+{ Implicit Modifier }
++30(20-30) to maximum Energy Shield
+--------
+{ Unique Modifier }
+Has 1 Charm Slot
+{ Unique Modifier }
+60(50-75)% increased effect of Socketed Items

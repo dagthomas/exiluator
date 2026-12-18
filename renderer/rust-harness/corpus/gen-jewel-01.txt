@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Dusk Shard
+Sapphire
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Arcing" — Damage, Elemental, Lightning }
+12(5-15)% increased Lightning Damage
+{ Suffix Modifier "of Zapping" }
+8(6-16)% increased Critical Hit Chance
+{ Suffix Modifier "of Radiance" — Defences }
+14(10-20)% increased maximum Energy Shield
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.

@@ -1,0 +1,9 @@
+Item Class: Skill Gems
+Rarity: Gem
+Snipe
+--------
+Attack, Projectile
+Level: x
+Quality: +20%
+--------
+Sockets: G

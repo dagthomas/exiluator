@@ -1,0 +1,29 @@
+Item Class: Expedition Logbooks
+Rarity: Rare
+Hollow Chronicle
+Expedition Logbook
+--------
+Area Level: 82
+--------
+Item Level: 82
+--------
+Dried Riverbed
+Druids of the Broken Circle
+This is not a real modifier (implicit)
+Area contains 3 additional packs of Beasts
+--------
+Sunken Bog
+Order of the Chalice
+--------
+Forest Glade
+Expedition of Aldur
+Monsters are Evasive
+--------
+Storm Coast
+Knights of the Sun
+18% increased Expedition Explosive Area of Effect in Map
+--------
+{ Prefix Modifier "Armoured" }
+Monsters are Armoured
+--------
+Corrupted

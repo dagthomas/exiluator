@@ -1,0 +1,10 @@
+Item Class: Rings
+Rarity: Normal
+Gold Ring
+--------
+Quality (Attribute Modifiers): +7%
+--------
+Item Level: 41
+--------
+{ Implicit Modifier }
+11(6-15)% increased Rarity of Items found

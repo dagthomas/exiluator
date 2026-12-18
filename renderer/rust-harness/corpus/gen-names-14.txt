@@ -1,0 +1,5 @@
+Item Class: Skill Gems
+Rarity: Normal
+Spark
+--------
+Level: 3

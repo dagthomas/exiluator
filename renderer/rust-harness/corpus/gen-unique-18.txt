@@ -1,0 +1,17 @@
+Item Class: Body Armours
+Rarity: Unique
+Morior Invictus
+Grand Regalia
+--------
+Armour: 200
+Evasion Rating: 200
+Energy Shield: 80
+--------
+Sockets: S S S S
+--------
+Item Level: 75
+--------
+{ Unique Modifier }
+100(80-120)% increased Armour, Evasion and Energy Shield
+{ Unique Modifier }
++20(15-25) to maximum Life per Socket filled

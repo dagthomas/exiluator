@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Mirror of Kalandra
+--------
+Stack Size: 1/10
+--------
+Creates a mirrored copy of an item
+--------
+Right click this item then left click an item to apply it.

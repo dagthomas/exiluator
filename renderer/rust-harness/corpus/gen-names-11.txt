@@ -1,0 +1,8 @@
+Item Class: Body Armours
+Rarity: Rare
+Blight-ravaged Shell
+Blight-ravaged Vaal Cuirass
+--------
+Armour: 600
+--------
+Item Level: 71

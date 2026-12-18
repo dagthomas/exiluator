@@ -1,0 +1,6 @@
+Item Class: Skill Gems
+Rarity: Gem
+​Spark​
+--------
+Spell
+Level: 3

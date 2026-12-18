@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Greater Essence of Alacrity
+--------
+Stack Size: 2/10
+--------
+Upgrades a Magic item to a Rare item, adding a guaranteed modifier
+--------
+Right click this item then left click an item to apply it.

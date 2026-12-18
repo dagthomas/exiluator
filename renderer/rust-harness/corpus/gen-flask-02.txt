@@ -1,0 +1,9 @@
+Item Class: Mana Flasks
+Rarity: Normal
+Lesser Mana Flask
+--------
+Recovers 50 Mana over 3.00 Seconds
+Consumes 10 of 60 Charges on use
+Currently has 0 Charges
+--------
+Item Level: 2

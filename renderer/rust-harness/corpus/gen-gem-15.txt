@@ -1,0 +1,6 @@
+Item Class: Skill Gems
+Rarity: Gem
+Accelerated Growth
+--------
+Buff
+Level: 2

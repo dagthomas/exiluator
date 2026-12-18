@@ -1,0 +1,23 @@
+Item Class: Staves
+Rarity: Rare
+Soul Cry
+Ashen Staff
+--------
+Quality: +14% (augmented)
+--------
+Requires: Level 78, 163 Int
+--------
+Sockets: S S
+--------
+Item Level: 80
+--------
+Grants Skill: Level 18 Firebolt
+--------
+Gain 28% of Damage as Extra Fire Damage (rune)
+--------
+{ Prefix Modifier "Runic" (Tier: 2) — Damage, Caster }
+140(130-149)% increased Spell Damage
+{ Prefix Modifier "Flamebound" (Tier: 3) }
+65(60-69)% more Spell Fire Damage
+{ Suffix Modifier "of the Magus" (Tier: 1) — Caster, Gem }
++5 to Level of all Spell Skills

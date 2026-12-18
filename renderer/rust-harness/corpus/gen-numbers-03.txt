@@ -1,0 +1,18 @@
+Item Class: Bows
+Rarity: Normal
+Gemini Bow
+--------
+Physical Damage: 3-4
+Cold Damage: 9-16 (augmented)
+Lightning Damage: 2-51 (augmented)
+Fire Damage: 20-30 (augmented)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.15
+--------
+Item Level:  7
+--------
+Item Level: 99
+--------
+Corrupted
+--------
+Corrupted

@@ -1,0 +1,7 @@
+Item Class: Waystones
+Rarity: Magic
+Burning Waystone (Tier 1) of the Ring
+--------
+Revives Available: 3
+--------
+Item Level: 65

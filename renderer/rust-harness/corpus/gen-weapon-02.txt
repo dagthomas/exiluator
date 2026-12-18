@@ -1,0 +1,14 @@
+Item Class: Bows
+Rarity: Normal
+Dualstring Bow
+--------
+Physical Damage: 39-73
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.10
+--------
+Requires: Level 33, 59 Dex
+--------
+Item Level: 40
+--------
+{ Implicit Modifier — Attack }
+Bow Attacks fire an additional Arrow

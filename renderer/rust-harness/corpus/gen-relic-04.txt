@@ -1,0 +1,11 @@
+Item Class: Relics
+Rarity: Unique
+The Last Flame
+Incense Relic
+--------
+Item Level: 80
+--------
+{ Unique Modifier }
+25% reduced maximum Honour
+{ Unique Modifier }
+Has Fountain of Youth

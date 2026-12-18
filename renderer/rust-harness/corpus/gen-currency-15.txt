@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Simulacrum Splinter
+--------
+Stack Size: 123/300
+--------
+Combine 300 Splinters to create a Simulacrum.
+--------
+Right click this item then left click an item to apply it.

@@ -1,0 +1,8 @@
+Item Class: Skill Gems
+Rarity: Gem
+Viper's Bite
+--------
+Requires: Level 14
+--------
+Attack
+Level: 4

@@ -1,0 +1,19 @@
+Item Class: Tablet
+Rarity: Rare
+Sorrow Slab
+Overseer Tablet
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+Empowers the Map Boss of a Map
+1 use remaining
+--------
+{ Prefix Modifier "Teeming" }
+Map contains an additional Shrine
+{ Prefix Modifier "Brimming" }
+Map contains 2 additional Strongboxes
+{ Suffix Modifier "of Spirits" }
+Areas with Powerful Map Bosses contain an additional Azmeri Spirit
+{ Suffix Modifier "of Essences" }
+Map contains 3 additional Essences

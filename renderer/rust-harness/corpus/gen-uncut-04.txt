@@ -1,0 +1,6 @@
+Item Class: Uncut Skill Gems
+Uncut Skill Gem (Level 20)
+--------
+Level: 20
+--------
+Quality: +10%

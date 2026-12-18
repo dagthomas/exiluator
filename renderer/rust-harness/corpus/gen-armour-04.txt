@@ -1,0 +1,14 @@
+Item Class: Body Armours
+Rarity: Magic
+Sturdy Leather Vest of the Lynx
+--------
+Evasion Rating: 58 (augmented)
+--------
+Requires: 10 Dex
+--------
+Item Level: 9
+--------
+{ Prefix Modifier "Sturdy" (Tier: 1) — Defences }
++12(8-14) to Evasion Rating
+{ Suffix Modifier "of the Lynx" (Tier: 2) — Attribute }
++7(5-8) to Dexterity

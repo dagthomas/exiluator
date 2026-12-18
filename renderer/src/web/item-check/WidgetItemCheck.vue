@@ -32,6 +32,8 @@ export default {
         wikiKey: null,
         poedbKey: null,
         craftOfExileKey: null,
+        craftCheckKey: "Ctrl + Alt + V",
+        webCraftKey: "Ctrl + Alt + B",
         filterBladeKey: null,
         stashSearchKey: null,
         samePricedKey: null,

@@ -1,0 +1,26 @@
+Item Class: Body Armours
+Rarity: Unique
+Atziri's Splendour
+Sacrificial Regalia
+--------
+Armour: 300 (augmented)
+Evasion Rating: 270 (augmented)
+Energy Shield: 100 (augmented)
+--------
+Requires: Level 65, 46 Str, 46 Dex, 46 Int
+--------
+Sockets: S S S S
+--------
+Item Level: 81
+--------
++28% to Fire Resistance (rune)
++60 to maximum Life (rune)
+--------
+{ Unique Modifier — Defences }
+120(100-140)% increased Armour, Evasion and Energy Shield
+{ Unique Modifier — Life }
++90(70-100) to maximum Life
+{ Unique Modifier — Elemental, Resistance }
++22(20-25)% to all Elemental Resistances
+--------
+"Mine is the ultimate triumph."

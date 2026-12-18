@@ -1,0 +1,7 @@
+Item Class: Boots
+Rarity: Magic
+Stout Runeforged Iron Greaves of the Lynx
+--------
+Armour: 57
+--------
+Item Level: 33

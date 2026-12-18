@@ -1,0 +1,5 @@
+Item Class: Jewels
+Rarity: Normal
+Ruby
+--------
+Item Level: 50

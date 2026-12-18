@@ -1,0 +1,12 @@
+[package]
+name = "poe-parser"
+version = "0.1.0"
+edition = "2024"
+description = "Path of Exile 2 clipboard item parser (port of the renderer's TypeScript parser)"
+
+[workspace]
+
+[dependencies]
+fancy-regex = "0.14"
+indexmap = "2"
+serde_json = { version = "1", features = ["preserve_order"] }

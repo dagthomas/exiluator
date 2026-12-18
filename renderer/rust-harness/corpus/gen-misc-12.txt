@@ -1,0 +1,10 @@
+Item Class: Rings
+Rarity: Rare
+Rapture Loop
+Ruby Ring
+--------
+Item Level: 76
+--------
++61(55-69) to maximum Life
+{ Prefix Modifier "Robust" (Tier: 8) — Life }
++50(45-54) to maximum Mana

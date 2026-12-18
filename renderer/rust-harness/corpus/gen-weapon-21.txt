@@ -1,0 +1,20 @@
+Item Class: Two Hand Axes
+Rarity: Rare
+Rage Bite
+Splitting Greataxe
+--------
+Physical Damage: 11-30
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.20
+--------
+Sockets: S S
+--------
+Item Level: 10
+--------
+14% increased Physical Damage (rune)
+Gain 25 Life per enemy killed (rune)
+--------
+{ Suffix Modifier "of Rage" (Tier: 1) }
++4(3-5) to Maximum Rage
+--------
+Corrupted

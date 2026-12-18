@@ -1,0 +1,26 @@
+Item Class: Body Armours
+Rarity: Rare
+Dragon Shell
+Vaal Cuirass
+--------
+Armour: 684
+--------
+Item Level: 81
+--------
++10% to Fire Resistance (enchant)
+(Enchantments are special)
++20 to maximum Life (enchant)
+--------
++30 to maximum Mana (enchant)
+--------
++5% to Cold Resistance (scourge)
+--------
+Grants Skill: Level 5 Blink
+Grants Skill: Level 20 Lightning Bolt
+--------
+Grants Skill: Level 1 Decompose
+--------
+{ Corruption Enhancement }
++1 to maximum Sockets
+{ Enhancement "Named" (Rank: 2) }
+8(6-10)% increased Skill Speed

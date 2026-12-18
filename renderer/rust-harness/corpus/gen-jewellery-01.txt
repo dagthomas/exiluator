@@ -1,0 +1,22 @@
+Item Class: Rings
+Rarity: Rare
+Rapture Loop
+Ruby Ring
+--------
+Quality (Fire Modifiers): +20% (augmented)
+--------
+Requires: Level 44
+--------
+Item Level: 76
+--------
+{ Implicit Modifier — Elemental, Fire, Resistance }
++36(20-30)% to Fire Resistance
+--------
+{ Prefix Modifier "Robust" (Tier: 8) — Life }
++61(55-69) to maximum Life
+{ Prefix Modifier "Scorching" — Damage, Elemental, Fire, Attack }
+Adds 10(8-13) to 20(15-22) Fire damage to Attacks
+{ Suffix Modifier "of the Volcano" (Tier: 2) — Elemental, Fire, Resistance }
++45(36-40)% to Fire Resistance
+{ Suffix Modifier "of the Meteor" (Tier: 4) — Attribute }
++20(17-20) to Strength

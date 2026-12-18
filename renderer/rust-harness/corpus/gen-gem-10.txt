@@ -1,0 +1,11 @@
+Item Class: Skill Gems
+Rarity: Gem
+Herald of Ash
+--------
+Persistent, Buff, AoE, Fire, Herald
+Level: 17
+Reservation: 30 Spirit
+--------
+Requires: Level 70, 150 Str
+--------
+Sockets: G G

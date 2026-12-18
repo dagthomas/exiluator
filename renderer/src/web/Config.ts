@@ -160,7 +160,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 36,
+  configVersion: 39,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -701,6 +701,52 @@ function upgradeConfig(_config: Config): Config {
 
     config.configVersion = 36;
   }
+
+  if (config.configVersion < 37) {
+    // The craft check, unset here: version 38 gives it its key.
+    const itemCheck = config.widgets.find(
+      (w) => w.wmType === "item-check",
+    ) as ItemCheckWidget;
+    itemCheck.craftCheckKey = null;
+
+    config.configVersion = 37;
+  }
+
+  if (config.configVersion < 38) {
+    // The craft check: "Ctrl + Alt + V" unless a shortcut already uses it. Alt + V, its
+    // first key, is taken by Windows and NVIDIA's clip recording.
+    const itemCheck = config.widgets.find(
+      (w) => w.wmType === "item-check",
+    ) as ItemCheckWidget;
+    if (
+      itemCheck.craftCheckKey === "Alt + V" ||
+      itemCheck.craftCheckKey == null
+    ) {
+      itemCheck.craftCheckKey = JSON.stringify(config).includes(
+        '"Ctrl + Alt + V"',
+      )
+        ? null
+        : "Ctrl + Alt + V";
+    }
+
+    config.configVersion = 38;
+  }
+
+  if (config.configVersion < 39) {
+    // The craft check in the browser: "Ctrl + Alt + B" unless a shortcut already uses it.
+    const itemCheck = config.widgets.find(
+      (w) => w.wmType === "item-check",
+    ) as ItemCheckWidget;
+    if (itemCheck.webCraftKey === undefined) {
+      itemCheck.webCraftKey = JSON.stringify(config).includes(
+        '"Ctrl + Alt + B"',
+      )
+        ? null
+        : "Ctrl + Alt + B";
+    }
+
+    config.configVersion = 39;
+  }
   /* eslint-enable */
 
   return config as unknown as Config;
@@ -769,6 +815,18 @@ function getConfigForHost(): HostConfig {
     actions.push({
       shortcut: itemCheck.hotkey,
       action: { type: "copy-item", target: "item-check", focusOverlay: true },
+    });
+  }
+  if (itemCheck.craftCheckKey) {
+    actions.push({
+      shortcut: itemCheck.craftCheckKey,
+      action: { type: "copy-item", target: "craft-check" },
+    });
+  }
+  if (itemCheck.webCraftKey) {
+    actions.push({
+      shortcut: itemCheck.webCraftKey,
+      action: { type: "copy-item", target: "web-craft" },
     });
   }
   const library = AppConfig("library") as LibraryWidget;

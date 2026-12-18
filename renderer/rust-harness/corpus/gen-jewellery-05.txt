@@ -1,0 +1,13 @@
+Item Class: Rings
+Rarity: Rare
+Blight Knot
+Grasping Ring
+--------
+Sockets: S
+--------
+Item Level: 79
+--------
++9 to Dexterity (rune)
+--------
+{ Prefix Modifier "Robust" (Tier: 8) — Life }
++61(55-69) to maximum Life

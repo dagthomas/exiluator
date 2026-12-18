@@ -1,0 +1,10 @@
+Item Class: Rings
+Rarity: Unique
+Iron Ring
+--------
+Item Level: 10
+--------
+{ Implicit Modifier — Damage, Physical, Attack }
+Adds 1 to 4 Physical Damage to Attacks
+--------
+Unidentified

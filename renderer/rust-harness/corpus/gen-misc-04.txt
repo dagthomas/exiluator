@@ -1,0 +1,6 @@
+Item Class: Rings
+Rarity: Rare
+<<set:MS>><<set:M>><<set:S>>Rapture Loop
+<if:MS>{Ruby Ring}<elif:MP>{Ruby Rings}
+--------
+Item Level: 76

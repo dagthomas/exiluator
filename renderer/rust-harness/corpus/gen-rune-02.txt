@@ -1,0 +1,10 @@
+Item Class: Augment
+Rarity: Currency
+Greater Desert Rune
+--------
+Stack Size: 3/10
+--------
+Martial Weapon: Adds 13 to 16 Fire Damage
+Armour: +18% to Fire Resistance
+--------
+Place into an empty Augment Socket in a Martial Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other socketable items.

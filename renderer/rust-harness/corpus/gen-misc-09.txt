@@ -1,0 +1,24 @@
+Item Class: Rings
+Rarity: Rare
+Rapture Loop
+Ruby Ring
+--------
+Item Level: 76
+--------
+{ Implicit Modifier — Elemental, Fire, Resistance }
++26(20-30)% to Fire Resistance
+--------
+{ Prefix Modifier "A" (Tier: 1) }
++61(55-69) to maximum Life
+--------
+{ Prefix Modifier "B" (Tier: 1) }
++50(45-54) to maximum Mana
+--------
+{ Suffix Modifier "C" (Tier: 1) }
++20(17-20) to Strength
+--------
+{ Suffix Modifier "D" (Tier: 1) }
++20(17-20) to Dexterity
+--------
+{ Suffix Modifier "E" (Tier: 1) }
++20(17-20) to Intelligence

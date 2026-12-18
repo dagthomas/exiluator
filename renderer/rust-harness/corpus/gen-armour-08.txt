@@ -1,0 +1,26 @@
+Item Class: Body Armours
+Rarity: Rare
+Kraken Wrap
+Zenith Vestments
+--------
+Armour: 512 (augmented)
+Energy Shield: 164 (augmented)
+--------
+Requires: Level 80, 71 Str, 71 Int
+--------
+Sockets: S S
+--------
+Item Level: 83
+--------
+32% increased Armour, Evasion and Energy Shield (rune)
+--------
+{ Prefix Modifier "Seraphim's" (Tier: 2) — Defences }
+81(80-91)% increased Armour and Energy Shield
+{ Fractured Prefix Modifier "Rapturous" (Tier: 3) — Life }
++150(150-174) to maximum Life
+{ Suffix Modifier "of the Maelstrom" (Tier: 3) — Elemental, Lightning, Resistance }
++33(31-35)% to Lightning Resistance
+{ Desecrated Suffix Modifier "of Ulaman" (Tier: 1) — Chaos, Resistance }
++25(20-27)% to Chaos Resistance
+--------
+Fractured Item

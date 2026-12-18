@@ -1,0 +1,15 @@
+Item Class: Boots
+Rarity: Rare
+Gale Stride
+Runeforged Iron Greaves
+--------
+Armour: 57
+--------
+Sockets: S
+--------
+Item Level: 33
+--------
+8% increased Deflection Rating while moving (rune)
+--------
+{ Prefix Modifier "Cheetah's" (Tier: 3) — Speed }
+25% increased Movement Speed

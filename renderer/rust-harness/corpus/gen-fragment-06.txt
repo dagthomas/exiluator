@@ -1,0 +1,7 @@
+Item Class: Vault Keys
+Rarity: Normal
+Twilight Reliquary Key
+--------
+Item Level: 80
+--------
+Opens a Reliquary in the Twilight vault

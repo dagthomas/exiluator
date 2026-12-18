@@ -1,8 +1,9 @@
 <template>
   <div class="flex h-full flex-col items-center p-2">
     <div class="mb-4 flex flex-col items-center p-2">
-      <img class="h-12 w-12" src="/images/jeweler.png" />
-      <p class="text-base">Exiled Exchange 2</p>
+      <img class="h-12 w-12" src="/images/exiluator.png" />
+      <p class="text-base">Exiluator</p>
+      <p class="text-gray-500">Based on Exiled Exchange 2 (MIT)</p>
       <p class="">{{ t("app.version", [version]) }}</p>
       <div class="flex gap-2">
         <a

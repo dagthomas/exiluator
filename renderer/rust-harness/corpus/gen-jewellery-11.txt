@@ -1,0 +1,13 @@
+Item Class: Belts
+Rarity: Magic
+Utility Belt of the Hearth
+--------
+Charm Slots: 1 (augmented)
+--------
+Item Level: 62
+--------
+{ Implicit Modifier }
+20(15-20)% increased Flask Charges gained
+--------
+{ Suffix Modifier "of the Hearth" (Tier: 1) — Mana }
+22(18-22)% increased Mana Regeneration Rate

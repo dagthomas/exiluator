@@ -1,0 +1,11 @@
+Item Class: Jewels
+Rarity: Unique
+Grand Spectrum
+Emerald
+--------
+Limited to: 3
+--------
+Item Level: 70
+--------
+{ Unique Modifier — Elemental, Resistance }
++12(10-14)% to all Elemental Resistances per socketed Grand Spectrum

@@ -1,0 +1,8 @@
+Item Class: Skill Gems
+Rarity: Gem
+Shield Charge
+--------
+Attack, AoE, Melee, Physical, Travel
+Level: 9
+--------
+Sockets: G G-G-G-G-G

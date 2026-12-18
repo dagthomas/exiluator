@@ -1,0 +1,15 @@
+Item Class: Relics
+Rarity: Rare
+Dusk Urge
+Vase Relic
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Evasive" }
+20(18-22)% increased Evasion Rating
+{ Prefix Modifier "Quick" }
+4(3-5)% increased Movement Speed
+{ Suffix Modifier "of Resistance" }
++10(8-12)% to Honour Resistance
+{ Suffix Modifier "of Water" }
+Fountains have 15(10-20)% chance to grant double Sacred Water

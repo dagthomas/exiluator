@@ -1,0 +1,14 @@
+Item Class: Belts
+Rarity: Rare
+Stalking Belt
+--------
+Charm Slots: 1
+--------
+Sockets: S
+--------
+Item Level: 70
+--------
++9 to Dexterity (rune)
+--------
+{ Implicit Modifier }
+Has 1 Charm Slot

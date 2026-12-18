@@ -1,0 +1,10 @@
+Item Class: Body Armours
+Rarity: Normal
+Superior Hexer's Robe
+--------
+Quality: +8% (augmented)
+Energy Shield: 97 (augmented)
+--------
+Requires: Level 33, 67 Int
+--------
+Item Level: 35
