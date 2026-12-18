@@ -74,36 +74,48 @@ Run these in order, from the repo root:
    - `POEPRICECHECK_UI_PIN=1` keeps the window where it opens.
    - `POEPRICECHECK_UI_LOG=<file>` writes the window's log.
 
-## The site: poe.dagthom.as
+## The site and releases
 
-One static folder, `rust/craft-web/dist/`, holds both the web craft check and the app's updates.
-Copy all of it to the server's folder for the site.
+GitHub: `dagthomas/exiluator` (public). This checkout's `rust-port` branch is `main` there
+(remote `github`; `origin` is the local copy of upstream Exiled Exchange 2). Push with
+`git push github HEAD:main`.
 
-- **Web craft check** (`rust/craft-web`): the `craft` crate compiled to WebAssembly, plus a
-  plain-JS page (`web/`) drawn like the craft window. Build it with
-  `node rust/craft-web/build.mjs` (needs `wasm-pack`). It copies in the fonts and icons, and
-  keeps `dist/update/`.
+- **poe.dagthom.as** serves the web craft check and `update/latest.json`. It's deployed by
+  halyard (`X:\KODE\halyard`, `apps/exiluator`) to k3s: a push to `main` that touches the site
+  makes CI (`.github/workflows/halyard-image.yml`) build `rust/craft-web/Dockerfile` into
+  `ghcr.io/dagthomas/exiluator:<sha>`. Kargo then promotes it and Argo CD deploys it, a few
+  minutes in all. Nothing is copied to the server by hand.
+  - The page (`rust/craft-web/web/`) is plain JS around the `craft` crate compiled to
+    WebAssembly (`rust/craft-web/src`). `node rust/craft-web/build.mjs --serve` builds it into
+    `rust/craft-web/dist/` and serves it on http://localhost:8099 to try it (needs
+    `wasm-pack`).
   - In the app, Ctrl+Alt+B (`webCraftKey`) opens `https://poe.dagthom.as/#i=<item>`: the item
     text, deflated and base64url-encoded. Browsers don't send what follows `#`, so the server
     never sees items. `POEPRICECHECK_WEB_CRAFT=<url>` points the app at another copy.
-- **Updates** (`rust/app/src/update.rs`, `rust/tools/release.mjs`):
+- **Releases** (`rust/tools/release.mjs`, `rust/app/src/update.rs`). From a clean tree:
   ```
   node rust/tools/release.mjs --notes "what changed"
   ```
-  - This raises `rust/app/BUILD`, builds the renderer and the release exe, and writes
-    `dist/update/latest.json` plus `exiluator-<build>.exe` and `exiluator.exe` (the newest
-    build, under a fixed name for handing out). Upload `dist/update/` afterwards.
-  - Apps check 20 s after starting, then every 6 h. They download the new exe, check its size,
-    SHA-256 and Ed25519 signature, and swap it in for the running exe. The tray then shows
-    "Restart to update"; otherwise the new build runs from the next start. There's no pop-up,
-    because a pop-up would pull the game out of fullscreen.
+  - This raises `rust/app/BUILD`, builds the renderer and the release exe, and signs it. It
+    uploads the exe as `exiluator.exe` to the GitHub Release `build-<n>`, then commits
+    `rust/craft-web/web/update/latest.json` and pushes, which deploys the site.
+    `--dry` only builds and signs.
+  - For handing out:
+    https://github.com/dagthomas/exiluator/releases/latest/download/exiluator.exe
+  - Apps check 20 s after starting, then every 6 h. They take an update only from the
+    project's GitHub Releases (or next to `latest.json`), check its size, SHA-256 and Ed25519
+    signature, and swap it in for the running exe. The tray then shows "Restart to update";
+    otherwise the new build runs from the next start. There's no pop-up, because a pop-up
+    would pull the game out of fullscreen.
   - The signing key is `%APPDATA%\exiluator-release\update-key.pem`, outside the repo; keep a
     copy somewhere safe. Its public half, `rust/app/update-key.pub`, is built into the exe.
     Without the key no update can be signed, and a new key means old exes stop updating.
   - `POEPRICECHECK_UPDATE=off` turns updates off. `POEPRICECHECK_UPDATE_URL` points them at
     another `latest.json` (debug builds only check when it's set).
-- **Server**: any static host works. Serve `.wasm` as `application/wasm`, compress (gzip or
-  brotli) `.wasm`, `.js` and `.json`, and send `latest.json` with `Cache-Control: no-cache`.
+- **Not in the repo:** the recorded test data (`rust/fixtures/`,
+  `rust/logic-rs/cases.jsonl`), which `renderer/rust-harness/gen-fixtures.mjs` regenerates. It's
+  too big, and recorded trade listings carry other players' account names. The tests that read
+  it need it regenerated first.
 
 ## Things to know
 
@@ -120,7 +132,8 @@ Copy all of it to the server's folder for the site.
   has no TLS of its own, so every web request goes through the app.
 - **Licences.** The project is MIT. Don't copy code or data from GPL projects (LazyPoe and
   others); generate data from RePoE and poe2db with the scripts above. Game icons are Grinding
-  Gear Games' art: decide whether to keep them in the exe before a public release.
+  Gear Games' art, kept in the repo and exe (credited in the README; the site says it isn't
+  affiliated with GGG).
 - **English only.** The craft window parses the English game client's text.
 - **Network etiquette.** The scripts send a generic User-Agent and no personal details. Keep
   their request delays when changing them.
