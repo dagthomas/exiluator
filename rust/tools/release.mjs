@@ -26,6 +26,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = "dagthomas/exiluator";
+/// The git remote for github.com/dagthomas/exiluator in this checkout.
+const REMOTE = process.env.EXILUATOR_REMOTE ?? "github";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const app = join(root, "rust", "app");
 const keyDir = join(process.env.APPDATA ?? join(homedir(), ".config"), "exiluator-release");
@@ -105,5 +107,6 @@ mkdirSync(dirname(latestFile), { recursive: true });
 writeFileSync(latestFile, JSON.stringify(latest, null, 2) + "\n");
 run(`git add rust/app/BUILD "${latestFile}"`);
 execFileSync("git", ["commit", "-m", `release: build ${build}${notes ? `: ${notes}` : ""}`], { cwd: root, stdio: "inherit" });
-run("git push");
+// This checkout's branch (rust-port here) is main on GitHub.
+run(`git push ${REMOTE} HEAD:main`);
 console.log(`build ${build} released: ${latest.url}\nThe site deploys latest.json in a few minutes; apps update within six hours.`);
