@@ -112,6 +112,14 @@ GitHub: `dagthomas/exiluator` (public). This checkout's `rust-port` branch is `m
     Without the key no update can be signed, and a new key means old exes stop updating.
   - `POEPRICECHECK_UPDATE=off` turns updates off. `POEPRICECHECK_UPDATE_URL` points them at
     another `latest.json` (debug builds only check when it's set).
+- **Microsoft Store** (Partner Center product 9PB0MV2G4DDR, https://apps.microsoft.com/detail/9PB0MV2G4DDR).
+  `node rust/tools/msix.mjs` builds the exe into `rust/app/target/store` and packs
+  `rust/app/target/msix/Exiluator-<build>.msix` (version `1.0.<build>.0`). In Partner Center, start a
+  new submission, upload it under Packages (drag it in: it's too big for automated upload), and
+  submit. The Store signs it. Store copies don't update themselves (`update::from_store`), so
+  every release that should reach Store users needs a Store submission too. The privacy policy
+  it links to is `rust/craft-web/web/privacy.html`; keep it true when the app starts talking to
+  a new server.
 - **Not in the repo:** the recorded test data (`rust/fixtures/`,
   `rust/logic-rs/cases.jsonl`), which `renderer/rust-harness/gen-fixtures.mjs` regenerates. It's
   too big, and recorded trade listings carry other players' account names. The tests that read
