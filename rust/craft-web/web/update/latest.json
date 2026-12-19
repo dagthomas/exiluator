@@ -1,10 +1,10 @@
 {
-  "build": 3,
+  "build": 4,
   "version": "1.0.101",
-  "url": "https://github.com/dagthomas/exiluator/releases/download/build-3/exiluator.exe",
-  "size": 81397248,
-  "sha256": "b750f7e91fa3711edd3264ab547c80c8373ec46f0e71c38d64575a05be70282d",
-  "signature": "566447cb2d41330ff42338b72e2485245c73b135af7bbb34a12a24606f15c1a5016cc090f8ef9885cdfabeaf9e6406fafd4a8266bd1863d51b965dd49680ad04",
-  "notes": "First public build: price check, craft check (Ctrl+Alt+V), web craft check (Ctrl+Alt+B), self-updates",
-  "date": "2026-12-18T18:50:36.455Z"
+  "url": "https://github.com/dagthomas/exiluator/releases/download/build-4/exiluator.exe",
+  "size": 81768960,
+  "sha256": "0abbe549dd1b4dae6720ac75b266665f74ed13ef71e89d9f73c53f24689d1c19",
+  "signature": "6f8bc81453a70b55bfdf8b664e76a232a004527d2d939450d8219d53d826165a13b22debf9ef1df071e39f1edbc8a5ed10f968fddb5b5e6aeedfba7de2421406",
+  "notes": "Price check starts on every prefix and the best suffix, waits for SEARCH after changes (RESET restores), bigger checkboxes, searches magic/rare items' own rarity by default. Craft window: omen prices, cost per use and expected total, lord omens only where they work. Game data for PoE2 1.0.0.5.3; upstream Exiled Exchange 2 fixes (waystones, shields, 8-mod maps).",
+  "date": "2026-12-19T06:59:25.359Z"
 }
