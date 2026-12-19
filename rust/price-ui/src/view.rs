@@ -115,6 +115,11 @@ pub struct PriceWindow {
     pub(crate) waiting: Option<String>,
     pub(crate) league: String,
     pub(crate) checked: Option<Checked>,
+    /// The check as it first came, for RESET.
+    pub(crate) initial: Option<Checked>,
+    /// The filters changed since the last search: SEARCH asks again. Changes don't search
+    /// by themselves, so several can be made without a search after each.
+    pub(crate) dirty: bool,
     pub(crate) error: Option<String>,
     pub(crate) search: Search,
     /// Counts searches: a late answer to an older one is dropped.
@@ -235,6 +240,8 @@ impl PriceWindow {
             waiting: None,
             league: "Standard".into(),
             checked: None,
+            initial: None,
+            dirty: false,
             error: None,
             search: Search::Idle,
             search_seq: 0,
@@ -281,12 +288,15 @@ impl PriceWindow {
         match logic.check(&text, &self.league) {
             Ok(checked) => {
                 self.flips = vec![0; checked.presets[checked.active]["stats"].as_array().map_or(0, Vec::len)];
+                self.initial = Some(checked.clone());
                 self.checked = Some(checked);
                 self.error = None;
                 self.run_search(Duration::ZERO, cx);
             }
             Err(error) => {
                 self.checked = None;
+                self.initial = None;
+                self.dirty = false;
                 self.error = Some(error.to_string());
                 self.search = Search::Idle;
             }
@@ -336,10 +346,47 @@ impl PriceWindow {
             if let Some(flips) = self.flips.get_mut(index) {
                 *flips += 1;
             }
-            // Wait a little, so a few quick clicks make one search.
-            self.run_search(Duration::from_millis(650), cx);
-            cx.notify();
+            self.changed(cx);
         }
+    }
+
+    /// Searches with the item's own rarity, or with any rarity but unique.
+    pub(crate) fn toggle_rarity(&mut self, cx: &mut Context<Self>) {
+        if let Some(checked) = &mut self.checked {
+            checked.toggle_rarity();
+            self.changed(cx);
+        }
+    }
+
+    /// The filters changed: wait for SEARCH.
+    fn changed(&mut self, cx: &mut Context<Self>) {
+        self.dirty = true;
+        // An answer still out is for the old filters.
+        if matches!(self.search, Search::Running(_)) {
+            self.search_seq += 1;
+            self.search = Search::Idle;
+        }
+        cx.notify();
+    }
+
+    /// The SEARCH button: asks the market with the filters as they stand.
+    pub(crate) fn search_now(&mut self, cx: &mut Context<Self>) {
+        self.end_typing(true, cx);
+        self.run_search(Duration::ZERO, cx);
+        cx.notify();
+    }
+
+    /// The RESET button: the filters the check started with, searched again if they were
+    /// changed since.
+    pub(crate) fn reset_filters(&mut self, cx: &mut Context<Self>) {
+        self.end_typing(false, cx);
+        let Some(initial) = self.initial.clone() else { return };
+        self.checked = Some(initial);
+        self.flips.iter_mut().for_each(|f| *f += 1);
+        if self.dirty {
+            self.run_search(Duration::ZERO, cx);
+        }
+        cx.notify();
     }
 
     /// Changes a bound of a stat from the window (`None` steps nudge, `Some` sets).
@@ -358,8 +405,7 @@ impl PriceWindow {
         if let Some(flips) = self.flips.get_mut(index) {
             *flips += 1;
         }
-        self.run_search(Duration::from_millis(650), cx);
-        cx.notify();
+        self.changed(cx);
     }
 
     fn run_search(&mut self, delay: Duration, cx: &mut Context<Self>) {
@@ -367,6 +413,7 @@ impl PriceWindow {
             return;
         };
         self.search_seq += 1;
+        self.dirty = false;
         let seq = self.search_seq;
         if delay.is_zero() {
             self.start_running();

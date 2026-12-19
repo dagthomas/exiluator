@@ -372,8 +372,10 @@ impl PriceWindow {
             Search::Failed(_) => "FAILED".into(),
             Search::Idle => String::new(),
         };
+        let note = if self.dirty { "FILTERS CHANGED · PRESS SEARCH".into() } else { note };
         let head = section("01", "APPRAISAL", note, self.shown);
         block = match &self.search {
+            Search::Idle if self.dirty => block.child(mono("FILTERS CHANGED · PRESS SEARCH BELOW").text_color(c(LIME))),
             Search::Idle => block.child(mono("NO SEARCH YET")),
             Search::Running(Some(previous)) => {
                 let block = block.child(scanner(self.search_seq as usize));
@@ -403,6 +405,11 @@ impl PriceWindow {
                     .child(mono("NOBODY SELLS ONE LIKE IT — UNTICK A MODIFIER OR TWO BELOW")),
                 Some(appraisal) => self.estimate(block, &appraisal).children(guide(results.total)),
             },
+        };
+        // Answers to the old filters, dimmed until SEARCH.
+        let block = match &self.search {
+            Search::Done(_) if self.dirty => block.opacity(0.45),
+            _ => block,
         };
         div().child(head).child(block)
     }
@@ -570,7 +577,7 @@ impl PriceWindow {
                 format!("{} SHOWN · CLICK TO OPEN", results.listings.len()),
                 self.shown * 7 + self.answers,
             ))
-            .child(table.opacity(if stale { 0.4 } else { 1. }))
+            .child(table.opacity(if stale || self.dirty { 0.4 } else { 1. }))
             .children(open)
     }
 
@@ -592,7 +599,7 @@ impl PriceWindow {
         let hint = mono(if typing {
             "TYPE A NUMBER · ENTER KEEPS · ESC DROPS · ↑↓ STEP"
         } else {
-            "CLICK A ROW TO TOGGLE · CLICK MIN/MAX TO TYPE · WHEEL ± · RIGHT-CLICK CLEARS"
+            "CLICK A ROW TO TOGGLE · CLICK MIN/MAX TO TYPE · WHEEL ± · RIGHT-CLICK CLEARS · THEN SEARCH"
         })
         .text_size(px(8.5))
         .text_color(c(if typing { VIOLET } else { MUTED }))
@@ -600,8 +607,66 @@ impl PriceWindow {
         .pt(px(6.));
         div()
             .child(section("02", "MODIFIERS", format!("{on} OF {total} SEARCHED"), self.shown * 13))
+            .child(self.actions(checked, cx))
             .child(list)
             .child(hint)
+    }
+
+    /// SEARCH (lit once the filters changed), RESET, and the rarity searched for.
+    fn actions(&self, checked: &Checked, cx: &mut Context<Self>) -> impl IntoElement {
+        let action = |id: &'static str, lit: bool, color: u32| {
+            div()
+                .id(id)
+                .h(px(26.))
+                .px(px(10.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .gap(px(6.))
+                .rounded(px(2.))
+                .border_1()
+                .font_family(MONO)
+                .text_size(px(10.5))
+                .font_weight(FontWeight::BOLD)
+                .cursor_pointer()
+                .when(lit, |b| b.bg(c(color)).border_color(c(color)).text_color(c(INK)))
+                .when(!lit, |b| b.border_color(c(LINE)).text_color(c(DIM)).hover(|s| s.border_color(c(color)).text_color(c(TEXT))))
+                .active(|s| s.opacity(0.7))
+        };
+        let dirty = self.dirty;
+        let search = action("search", dirty, LIME)
+            .flex_1()
+            .child(if dirty { "SEARCH ↵" } else { "SEARCH AGAIN" })
+            .on_click(cx.listener(|this, _, _, cx| this.search_now(cx)));
+        let search = if dirty {
+            search
+                .with_animation(
+                    "search-glow",
+                    Animation::new(Duration::from_millis(1400)).repeat().with_easing(ease_in_out),
+                    |el, d| el.opacity(0.75 + 0.25 * (1. - (2. * d - 1.).abs())),
+                )
+                .into_any_element()
+        } else {
+            search.into_any_element()
+        };
+        let reset = action("reset", false, VIOLET)
+            .child("RESET")
+            .on_click(cx.listener(|this, _, _, cx| this.reset_filters(cx)));
+        let rarity = checked.rarity_filter().map(|(value, on)| {
+            let label = if on { format!("ONLY {}", value.to_uppercase()) } else { "ANY RARITY".to_owned() };
+            action("rarity", on, rarity_color(checked.rarity()))
+                .child(label)
+                .on_click(cx.listener(|this, _, _, cx| this.toggle_rarity(cx)))
+        });
+        div()
+            .flex()
+            .items_center()
+            .gap(px(6.))
+            .px(px(PAD))
+            .pb(px(6.))
+            .children(rarity)
+            .child(search)
+            .child(reset)
     }
 
     fn footer(&self) -> impl IntoElement {
@@ -823,10 +888,10 @@ fn modifier(
 ) -> Div {
     let on = stat.enabled;
     let tick = div()
-        .size(px(13.))
+        .size(px(20.))
         .flex_none()
-        .rounded(px(2.))
-        .border_1()
+        .rounded(px(3.))
+        .border_2()
         .border_color(if on { c(VIOLET) } else { c(MUTED) })
         .flex()
         .items_center()
@@ -838,7 +903,7 @@ fn modifier(
                 .with_animation(
                     ("tick", index * 1000 + flips),
                     Animation::new(Duration::from_millis(260)).with_easing(ease_out_quint()),
-                    |el, d| el.size(px(7. * d)),
+                    |el, d| el.size(px(12. * d)),
                 )
                 .into_any_element()
         } else {
@@ -917,7 +982,7 @@ fn modifier(
         .flex()
         .items_center()
         .gap(px(8.))
-        .pl(px(23.))
+        .pl(px(30.))
         .child(mono(stat.tag.to_uppercase()).text_size(px(9.)).text_color(c(MUTED)))
         .child(roll)
         .child(div().flex_1());

@@ -4,6 +4,7 @@
 //! leaves, kept where it is dragged or pinned).
 
 use std::collections::HashSet;
+use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
@@ -12,6 +13,7 @@ use craft::{Analysis, Selection, Shown};
 use gpui::Context;
 
 use crate::bus::Incoming;
+use crate::trade::{self, Rates};
 use crate::view::{OPACITIES, OPACITY};
 use crate::win::{self, Hwnd};
 
@@ -67,10 +69,39 @@ pub struct CraftWindow {
     pub(crate) augment_kind: String,
     /// The modifiers wanted: the window works out the odds of getting them.
     pub(crate) targets: Vec<craft::pool::FamilyKey>,
+    client: trade::Client,
+    /// What each currency and omen costs, from the exchange, and when it was fetched.
+    pub(crate) rates: Option<Arc<Rates>>,
+    rates_at: Option<Instant>,
+    rates_loading: bool,
+}
+
+/// How long exchange prices are trusted before they are fetched again.
+const RATES_FOR: Duration = Duration::from_secs(20 * 60);
+
+/// What one use of a currency costs, in divines.
+pub(crate) struct TryCost {
+    /// The orb, bone or material, when its price is known.
+    pub(crate) item: Option<f64>,
+    /// The ticked omens it uses up, with the price of each (none when unknown).
+    pub(crate) omens: Vec<(String, Option<f64>)>,
+}
+
+impl TryCost {
+    /// The whole use, when every part of it has a price.
+    pub(crate) fn total(&self) -> Option<f64> {
+        let omens: Option<f64> = self.omens.iter().map(|(_, p)| *p).sum();
+        Some(self.item? + omens?)
+    }
 }
 
 impl CraftWindow {
-    pub fn new(hwnd: Option<Hwnd>, rx: async_channel::Receiver<Incoming>, cx: &mut Context<Self>) -> Self {
+    pub fn new(
+        hwnd: Option<Hwnd>,
+        client: trade::Client,
+        rx: async_channel::Receiver<Incoming>,
+        cx: &mut Context<Self>,
+    ) -> Self {
         // Read the game data now, so the first check is quick.
         cx.background_executor()
             .spawn(async {
@@ -124,11 +155,76 @@ impl CraftWindow {
             icons_seen: 0,
             augment_kind: "Rune".into(),
             targets: Vec::new(),
+            client,
+            rates: None,
+            rates_at: None,
+            rates_loading: false,
         }
+    }
+
+    /// Fetches the exchange prices for the league when there are none or they are stale.
+    fn refresh_rates(&mut self, cx: &mut Context<Self>) {
+        if self.rates_loading || self.rates_at.is_some_and(|at| at.elapsed() < RATES_FOR) {
+            return;
+        }
+        self.rates_loading = true;
+        let client = self.client.clone();
+        cx.spawn(async move |this, cx| {
+            let rates = cx
+                .background_executor()
+                .spawn(async move {
+                    let league = client.league().unwrap_or_else(|| "Standard".into());
+                    client.rates(&league)
+                })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                this.rates_loading = false;
+                match rates {
+                    Ok(rates) => {
+                        this.rates = Some(Arc::new(rates));
+                        this.rates_at = Some(Instant::now());
+                    }
+                    // Try again in a minute; keep any older prices.
+                    Err(error) => {
+                        crate::log(&format!("craft rates: {error:#}"));
+                        this.rates_at = Instant::now().checked_sub(RATES_FOR - Duration::from_secs(60));
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// An item's price in divines, when the exchange lists it.
+    pub(crate) fn price_of(&self, name: &str) -> Option<f64> {
+        self.rates.as_ref()?.named(name)
+    }
+
+    /// What one use of `currency` at `grade` costs with the omens ticked for it. `None`
+    /// before the prices came, or for a currency with no one item to price (essences).
+    pub(crate) fn try_cost(&self, currency: Currency, grade: Grade) -> Option<TryCost> {
+        self.rates.as_ref()?;
+        let class = self.analysis.as_ref().and_then(|a| a.class.clone());
+        let items = currency.grade_items(grade, class.as_deref());
+        if items.is_empty() {
+            return None;
+        }
+        // Of several materials, the cheapest known.
+        let item = items.iter().filter_map(|i| self.price_of(i)).min_by(f64::total_cmp);
+        let omens = self
+            .selection
+            .omens
+            .iter()
+            .filter(|o| currency.omens().contains(&o.as_str()))
+            .map(|o| (o.clone(), self.price_of(o)))
+            .collect();
+        Some(TryCost { item, omens })
     }
 
     pub(crate) fn check(&mut self, text: &str, cx: &mut Context<Self>) {
         self.show();
+        self.refresh_rates(cx);
         self.shows += 1;
         self.open.clear();
         self.targets.clear();

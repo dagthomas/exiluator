@@ -29,10 +29,9 @@ const CATEGORY_TO_TRADE_ID: &[(&str, &str)] = &[
     ("Ring", "accessory.ring"),
     ("Rune Dagger", "weapon.runedagger"),
     ("Sceptre", "weapon.sceptre"),
-    ("Shield", "armour.shield"),
-    ("Tower Shield", "armour.shield"),
-    ("Targe", "armour.shield"),
-    ("Crest Shield", "armour.shield"),
+    ("Shield", "armour.towershield"),
+    ("Targe", "armour.targe"),
+    ("CrestShield", "armour.crestshield"),
     ("Staff", "weapon.staff"),
     ("TrapTool", "weapon.trap"),
     ("Two Hand Axe", "weapon.twoaxe"),
@@ -849,6 +848,9 @@ pub fn create_trade_request(
         }
     }
 
+    // The "not" group: where it goes among the groups (it is made at its first stat) and
+    // its filters.
+    let mut not_group: Option<(usize, Vec<Js>)> = None;
     for stat in stats {
         let stat = Some(stat);
         let trade_ids = get(stat, "tradeId")?;
@@ -857,6 +859,12 @@ pub fn create_trade_request(
             .and_then(Value::as_str)
             .is_some_and(|id| INTERNAL_TRADE_IDS.contains(&id))
         {
+            continue;
+        }
+
+        if truthy(get(stat, "not")?) {
+            let (_, filters) = not_group.get_or_insert_with(|| (groups.len(), Vec::new()));
+            filters.push(stat_to_query(first_id, stat)?);
             continue;
         }
 
@@ -910,21 +918,33 @@ pub fn create_trade_request(
             _ => return Err("TypeError: stat2.tradeId.map is not a function".to_owned()),
         }
     }
+    if let Some((at_index, filters)) = not_group {
+        groups.insert(
+            at_index,
+            Js::obj([
+                ("type", Js::str("not")),
+                ("disabled", Js::bool(false)),
+                ("filters", Js::Arr(filters)),
+            ]),
+        );
+    }
 
     let veiled = get(filters, "veiled")?;
     if enabled(veiled)? {
         let on = Js::str("true");
         prop_set(&mut qf, "misc_filters.filters.veiled.option", on);
-        // the number of veiled modifiers goes in as a pseudo stat
-        let veiled_count = get(veiled, "veiledCount")?;
-        q_and.push(Js::obj([
-            ("id", Js::str("pseudo.pseudo_number_of_unrevealed_mods")),
-            (
-                "value",
-                Js::obj([("min", if_number(veiled_count)), ("max", Js::Undef)]),
-            ),
-            ("disabled", Js::bool(false)),
-        ]));
+        // the number of veiled modifiers goes in as a pseudo stat, when there are any
+        let veiled_count = get(veiled, "value")?;
+        if to_number(veiled_count) > 0.0 {
+            q_and.push(Js::obj([
+                ("id", Js::str("pseudo.pseudo_number_of_unrevealed_mods")),
+                (
+                    "value",
+                    Js::obj([("min", if_number(veiled_count)), ("max", Js::Undef)]),
+                ),
+                ("disabled", Js::bool(false)),
+            ]));
+        }
     }
 
     let mut query_stats = vec![Js::obj([

@@ -45,7 +45,6 @@ pub mod cat {
     pub const BODY_ARMOUR: &str = "Body Armour";
     pub const GLOVES: &str = "Gloves";
     pub const BOOTS: &str = "Boots";
-    pub const SHIELD: &str = "Shield";
     pub const AMULET: &str = "Amulet";
     pub const BELT: &str = "Belt";
     pub const RING: &str = "Ring";
@@ -102,9 +101,9 @@ pub mod cat {
     pub const TALISMAN: &str = "Talisman";
     pub const WOMBGIFT: &str = "BrequelFruit";
     pub const TRAP: &str = "TrapTool";
-    pub const TOWER_SHIELD: &str = "Tower Shield";
+    pub const TOWER_SHIELD: &str = "Shield";
     pub const TARGE: &str = "Targe";
-    pub const CREST_SHIELD: &str = "Crest Shield";
+    pub const CREST_SHIELD: &str = "CrestShield";
     pub const ASSASSIN_COIN: &str = "AssassinCoin";
 }
 
@@ -136,7 +135,6 @@ pub const ARMOUR: &[&str] = &[
     cat::BOOTS,
     cat::GLOVES,
     cat::HELMET,
-    cat::SHIELD,
     cat::FOCUS,
     cat::BUCKLER,
     cat::TOWER_SHIELD,
@@ -232,11 +230,6 @@ pub fn max_useful_item_level(category: &Js) -> f64 {
 pub fn likely_finished_item(item: &Js) -> R<bool> {
     if item.get("rarity")?.is(rarity::UNIQUE) {
         return Ok(true);
-    }
-    for calc in item.get("statsByType")?.list("item.statsByType", "some")? {
-        if calc.get("type")?.is(ty::CRAFTED) {
-            return Ok(true);
-        }
     }
     if item.get("quality")?.is_num(20.0) && !item.get("qualityType")?.truthy() {
         return Ok(true);

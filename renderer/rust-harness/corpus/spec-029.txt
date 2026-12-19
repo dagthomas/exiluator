@@ -1,30 +1,24 @@
-Item Class: Helmets
+Item Class: Jewels
 Rarity: Unique
-Mask of the Sanguimancer
-Face Mask
+Heart of the Well
+Diamond
 --------
-Evasion Rating: 63 (augmented)
-Energy Shield: 32 (augmented)
+Limited to: 1
 --------
-Requires: Level 30, 10 Dex, 10 Int
+Item Level: 73
 --------
-Sockets: S
+{ Prefix Modifier "Veiled" }
+Desecrated Prefix
+{ Prefix Modifier "Veiled" }
+Desecrated Prefix
+{ Suffix Modifier "Veiled" }
+Desecrated Suffix
+{ Suffix Modifier "Veiled" }
+Desecrated Suffix
+{ Suffix Modifier "Veiled" }
+Desecrated Suffix
 --------
-Item Level: 82
+Countless souls scream in agonising harmony,
+forever sinking under the weight of the newly dead.
 --------
-18% increased Armour, Evasion and Energy Shield (rune)
---------
-{ Unique Modifier — Attribute }
-+13(10-20) to Strength
-{ Unique Modifier — Attribute }
-+17(10-20) to Intelligence
-{ Unique Modifier — Caster, Critical }
-21(20-40)% increased Critical Hit Chance for Spells
-{ Unique Modifier — Life, Mana }
-Blood Magic — Unscalable Value
-{ Unique Modifier — Evasion, Energy Shield }
-+21(20-25) to Evasion Rating
-+11(10-15) to maximum Energy Shield
---------
-A terror of ancient times, his identity
-remains lost... but his power does not.
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.

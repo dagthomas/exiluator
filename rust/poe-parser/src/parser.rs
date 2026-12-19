@@ -590,7 +590,7 @@ fn parse_waystone(ctx: &Ctx, section: &[String], item: &mut ParsedItem) -> R<Sec
         .pointer("/map/tier")
         .filter(|t| js::truthy(t))
         .cloned();
-    if !section[0].starts_with(s.s("WAYSTONE_REVIVES")) {
+    if !section[0].starts_with(s.s("WAYSTONE_MONSTER_LEVEL")) {
         return Ok(Sec::Skipped);
     }
     let Some(tier) = tier else {
@@ -2236,7 +2236,7 @@ pub fn get_max_sockets(item: &ParsedItem) -> i64 {
             | CAT_CROSSBOW | CAT_BOW | CAT_WARSTAFF | CAT_STAFF | CAT_TALISMAN | CAT_TRAP,
         ) => 2,
         Some(
-            CAT_HELMET | CAT_SHIELD | CAT_GLOVES | CAT_BOOTS | CAT_ONE_HANDED_AXE
+            CAT_HELMET | CAT_GLOVES | CAT_BOOTS | CAT_ONE_HANDED_AXE
             | CAT_ONE_HANDED_MACE | CAT_ONE_HANDED_SWORD | CAT_CLAW | CAT_DAGGER | CAT_FOCUS
             | CAT_SPEAR | CAT_FLAIL | CAT_WAND | CAT_BUCKLER | CAT_SCEPTRE | CAT_TOWER_SHIELD
             | CAT_TARGE | CAT_CREST_SHIELD,

@@ -968,8 +968,10 @@ impl Core {
                 focus_overlay,
                 target,
             } => {
-                // The craft check needs each modifier's kind and tier: the advanced copy.
-                let advanced = target == CRAFT_CHECK || target == WEB_CRAFT;
+                // The craft check needs each modifier's kind and tier: the advanced copy. The
+                // price check too: it starts on every prefix and one suffix, which only the
+                // advanced copy tells apart.
+                let advanced = target == CRAFT_CHECK || target == WEB_CRAFT || target == "price-check";
                 let (x, y) = input::cursor_position();
                 self.pending_copies.push(PendingCopy {
                     target,

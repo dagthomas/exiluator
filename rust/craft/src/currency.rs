@@ -246,6 +246,11 @@ impl Currency {
 const LORD_OMENS: [(&str, &str); 3] =
     [("Omen of the Sovereign", "Ulaman"), ("Omen of the Liege", "Amanamu"), ("Omen of the Blackblooded", "Kurgal")];
 
+/// The Abyssal lord whose modifier a desecration omen guarantees.
+pub fn omen_lord(omen: &str) -> Option<&'static str> {
+    LORD_OMENS.iter().find(|(name, _)| *name == omen).map(|(_, lord)| *lord)
+}
+
 /// False when the omen cannot work on this item (it is then not offered).
 pub fn omen_fits(currency: Currency, omen: &str, class: Option<&str>) -> bool {
     if currency != Currency::Desecrate || !LORD_OMENS.iter().any(|(name, _)| *name == omen) {

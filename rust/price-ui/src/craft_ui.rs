@@ -48,6 +48,12 @@ fn currency_icon(currency: Currency, grade: Grade, outcome: Option<&Outcome>) ->
     }
 }
 
+/// A price in divines as the window shows it: `4.3 EX`, `1.2 DIV`.
+fn cost(window: &CraftWindow, divines: f64) -> Option<String> {
+    let (value, unit) = window.rates.as_ref()?.price(divines)?;
+    Some(format!("{} {}", amount(value), unit.to_uppercase()))
+}
+
 /// A small outlined button: violet when lit.
 fn button(id: (&'static str, usize), lit: bool) -> gpui::Stateful<Div> {
     div()
@@ -475,6 +481,7 @@ impl CraftWindow {
                 for (o, (name, _)) in omens.iter().enumerate() {
                     let on = self.selection.omens.iter().any(|x| x == name);
                     let label = name.trim_start_matches("Omen of ").to_uppercase();
+                    let price = self.price_of(name).and_then(|p| cost(self, p));
                     let name = (*name).to_owned();
                     row = row.child(
                         button(("craft-omen", n * 20 + o), false)
@@ -483,6 +490,9 @@ impl CraftWindow {
                             .when(on, |b| b.bg(c(AMBER)).border_color(c(AMBER)).text_color(c(INK)).font_weight(FontWeight::BOLD))
                             .child(game_icon(&name, 20., 20.))
                             .child(label)
+                            .children(price.map(|p| {
+                                div().pl(px(4.)).border_l_1().border_color(c(if on { INK } else { LINE })).opacity(0.8).child(p)
+                            }))
                             .on_click(cx.listener(move |this, _, _, cx| this.toggle_omen(&name, cx))),
                     );
                 }
@@ -494,6 +504,36 @@ impl CraftWindow {
                             .line_height(px(15.))
                             .text_color(c(AMBER))
                             .child(format!("{}: {effect}", name.trim_start_matches("Omen of "))),
+                    );
+                }
+            }
+
+            // What one use costs: the orb (or bone, or material) and the omens it uses up.
+            if out.error.is_none()
+                && let Some(try_cost) = self.try_cost(currency, picked.grade)
+            {
+                let mut parts = Vec::new();
+                if let Some(item) = try_cost.item {
+                    parts.push(format!("ORB {}", cost(self, item).unwrap_or_default()));
+                }
+                for (omen, price) in &try_cost.omens {
+                    let short = omen.trim_start_matches("Omen of ").to_uppercase();
+                    parts.push(match price.and_then(|p| cost(self, p)) {
+                        Some(p) => format!("{short} {p}"),
+                        None => format!("{short} NOT LISTED"),
+                    });
+                }
+                let total = try_cost.total().and_then(|t| cost(self, t));
+                if total.is_some() || !parts.is_empty() {
+                    block = block.child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .flex_wrap()
+                            .gap(px(8.))
+                            .child(mono("PER USE"))
+                            .child(serif(total.unwrap_or_else(|| "?".into()), 18.).text_color(c(LIME)))
+                            .when(parts.len() > 1, |d| d.child(mono(parts.join(" + ")))),
                     );
                 }
             }
@@ -916,7 +956,16 @@ impl CraftWindow {
                 .child(serif(pct(o.per_use), 24.).text_color(c(LIME)))
                 .child(mono(if many { "ONE OF THEM PER USE" } else { "PER USE" }));
             if o.uses.is_finite() && o.per_use > 0. {
-                line = line.child(mono(format!("≈ {} USES", (o.uses.ceil() as u64).max(1))).text_color(c(AMBER)));
+                let uses = (o.uses.ceil() as u64).max(1);
+                line = line.child(mono(format!("≈ {uses} USES")).text_color(c(AMBER)));
+                // Roughly what those uses cost, with the omens ticked for each.
+                let spent = self
+                    .try_cost(o.currency, self.selection.grade_of(o.currency))
+                    .and_then(|t| t.total())
+                    .and_then(|t| cost(self, t * o.uses.max(1.)));
+                if let Some(spent) = spent {
+                    line = line.child(mono(format!("≈ {spent} IN ALL")).text_color(c(LIME)));
+                }
             }
             let mut block = div().flex().flex_col().gap(px(2.)).child(line);
             if let Some(all) = o.all_in_a_row {

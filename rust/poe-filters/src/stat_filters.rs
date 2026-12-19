@@ -6,7 +6,7 @@ use crate::common::{
     round_roll, ty,
 };
 use crate::data::Data;
-use crate::item_property::{filter_base_percentile, filter_item_prop};
+use crate::item_property::{filter_base_percentile, filter_item_prop, map_props};
 use crate::js::{Js, Obj, R, js_max, js_min, set_in, str_to_number};
 use crate::modifiers::{Roll, calc_dp, stat_sources_total, translate_stat_with_roll};
 use crate::pseudo::filter_pseudo;
@@ -466,7 +466,11 @@ pub fn create_exact_stat_filters(
 ) -> R<Vec<F>> {
     let category = item.get("category")?;
     let item_rarity = item.get("rarity")?;
-    let mut search_in_range = js_min(2.0, opts.get("searchStatRange")?.num());
+    let mut search_in_range = if category.is(cat::MAP) {
+        opts.get("searchStatRange")?.num()
+    } else {
+        js_min(2.0, opts.get("searchStatRange")?.num())
+    };
     if category.is(cat::TABLET) || category.is(cat::RELIC) {
         search_in_range = 0.0;
     }
@@ -513,13 +517,8 @@ pub fn create_exact_stat_filters(
         keep_by_type.push(ty::IMPLICIT);
     }
 
-    if (item_rarity.is(rarity::MAGIC)
-        || (item_rarity.is(rarity::RARE)
-            && (explicit_modifier_count(item)?.total < 5.0
-                || category.is(cat::TABLET)
-                || category.is(cat::JEWEL))))
+    if (item_rarity.is(rarity::MAGIC) || item_rarity.is(rarity::RARE))
         && !category.is(cat::CLUSTER_JEWEL)
-        && !category.is(cat::MAP)
         && !category.is(cat::HEIST_CONTRACT)
         && !category.is(cat::HEIST_BLUEPRINT)
         && !category.is(cat::SENTINEL)
@@ -541,6 +540,8 @@ pub fn create_exact_stat_filters(
         stats_by_type: kept,
     };
 
+    map_props(&mut ctx)?;
+
     // want to get "uses remaining" pseudo for tablets
     if category.is(cat::TABLET) {
         filter_pseudo(&mut ctx)?;
@@ -552,6 +553,17 @@ pub fn create_exact_stat_filters(
         .map(|m| calculated_stat_to_filter(data, m, ctx.search_in_range, item, true))
         .collect::<R<Vec<_>>>()?;
     ctx.filters.extend(created);
+
+    if category.is(cat::MAP) {
+        for filter in &ctx.filters {
+            let tag = fget(filter, "tag");
+            if !tag.is(ty::PROPERTY) && !tag.is(ty::PSEUDO) && !tag.is(ty::DESECRATED) {
+                fset(filter, "disabled", true);
+                fset(filter, "hidden", "filters.hide_for_map");
+            }
+        }
+        return Ok(ctx.filters);
+    }
 
     let ref_name = item.path(&["info", "refName"])?;
     if ref_name.is("Chronicle of Atzoatl") {
@@ -584,6 +596,8 @@ pub fn create_exact_stat_filters(
                 Ok(!tier.is_nullish() && tier.num() <= 2.0)
             })?;
             fset(filter, "disabled", !low_tier);
+        } else if tag.is(ty::DESECRATED) || tag.is(ty::CRAFTED) {
+            fset(filter, "disabled", true);
         } else if !tag.is(ty::PROPERTY) {
             fset(filter, "disabled", false);
         }
@@ -640,6 +654,8 @@ pub fn create_exact_stat_filters(
         apply_cluster_jewel_rules(&ctx.filters)?;
     } else if category.is(cat::FLASK) {
         apply_flask_rules(&ctx.filters);
+    } else if category.is(cat::CROSSBOW) {
+        apply_crossbow_rules(&mut ctx, ref_name.is("Trarthan Cannon"), true)?;
     } else if category.is(cat::MEMORY_LINE)
         || category.is(cat::SANCTUM_RELIC)
         || category.is(cat::CHARM)
@@ -653,6 +669,48 @@ pub fn create_exact_stat_filters(
     }
 
     Ok(ctx.filters)
+}
+
+/// `applyCrossbowRules(ctx, isCannon, exact)`: crossbows other than the Trarthan Cannon
+/// search with "not: Cannot load or fire Ammunition", so cannons stay out of their
+/// listings; outside the exact preset that filter is hidden.
+fn apply_crossbow_rules(ctx: &mut Ctx, is_cannon: bool, exact: bool) -> R<()> {
+    if is_cannon {
+        return Ok(());
+    }
+    let cannon_stat =
+        ctx.data
+            .find_and_resolve_by_ref("Cannot load or fire Ammunition", ty::IMPLICIT)?;
+    let filter = stat_to_not_filter(&cannon_stat, ty::IMPLICIT, false, false)?;
+    if !exact {
+        fset(&filter, "hidden", "filters.hide_not_cannon");
+    }
+    ctx.filters.push(filter);
+    Ok(())
+}
+
+/// `statToNotFilter(opts)` of `filters/pseudo/utils.ts`.
+fn stat_to_not_filter(stat: &Js, mod_type: &str, negate_string: bool, disabled: bool) -> R<F> {
+    let matchers = stat.get("matchers")?;
+    let mut text = Js::Undef;
+    for matcher in matchers.list("opts.stat.matchers", "find")? {
+        if matcher.get("negate")?.truthy() == negate_string {
+            text = matcher.get("string")?;
+            break;
+        }
+    }
+    if matches!(text, Js::Undef) {
+        text = matchers.get("0")?.get("string")?;
+    }
+    Ok(new_filter(obj! {
+        "tradeId" => stat.path(&["trade", "ids"])?.get(mod_type)?,
+        "statRef" => stat.get("ref")?,
+        "text" => text,
+        "tag" => "not",
+        "sources" => Vec::new(),
+        "disabled" => disabled,
+        "not" => true,
+    }))
 }
 
 fn empty_modifier_roll(roll: f64) -> Js {
@@ -774,6 +832,11 @@ pub fn init_ui_mod_filters(data: &Data, item: &Js, opts: &Js) -> R<Vec<F>> {
         enable_all_filters(&ctx.filters);
     }
 
+    // LAST apply not rule for cannons
+    if item.get("category")?.is(cat::CROSSBOW) {
+        apply_crossbow_rules(&mut ctx, ref_name.is("Trarthan Cannon"), false)?;
+    }
+
     Ok(ctx.filters)
 }
 
@@ -804,7 +867,6 @@ fn get_max_sockets(item: &Js) -> R<u32> {
         ) => 2,
         Some(
             cat::HELMET
-            | cat::SHIELD
             | cat::GLOVES
             | cat::BOOTS
             | cat::ONE_HANDED_AXE

@@ -177,6 +177,32 @@ impl Data {
         }
     }
 
+    /// `findAndResolveByRef(name, modType, …)` of `filters/pseudo/utils.ts`, for a stat
+    /// that is alone under its ref or picked from its group by ref: the stat, when it has a
+    /// trade id of `mod_type`. Groups that need a resolve hint are not supported.
+    pub(crate) fn find_and_resolve_by_ref(&self, name: &str, mod_type: &str) -> R<Js> {
+        let stat_or_group = self.stat_by_ref(name);
+        let mut candidates = Vec::new();
+        if let Js::Obj(o) = &stat_or_group
+            && o.contains_key("stats")
+        {
+            candidates.extend(stat_or_group.get("stats")?.list("statOrGroup.stats", "find")?.iter().cloned());
+        } else if !stat_or_group.is_nullish() {
+            candidates.push(stat_or_group);
+        }
+        for stat in candidates {
+            if !stat.get("ref")?.is(name) {
+                continue;
+            }
+            if let Js::Obj(ids) = stat.path(&["trade", "ids"])?
+                && ids.contains_key(mod_type)
+            {
+                return Ok(stat);
+            }
+        }
+        Err(format!("Error: Unexpected stat shape: {name}"))
+    }
+
     /// `pseudoStatByRef(ref)`.
     pub(crate) fn pseudo_stat_by_ref(&self, stat_ref: &str) -> R<Js> {
         let stat_or_group = self.stat_by_ref(stat_ref);

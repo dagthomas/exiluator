@@ -1,10 +1,11 @@
-Item Class: Rings
-Rarity: Magic
-Sapphire Ring
+Item Class: Wands
+Rarity: Rare
+Volatile Wand
 --------
-Item Level: 54
+Requires: 113 Intelligence
 --------
-{ Implicit Modifier — Elemental, Cold, Resistance }
-+23(20-30)% to Cold Resistance
+Item Level: 69
 --------
-Unidentified (Tier 4)
+Grants Skill: Level 15 Volatile Dead
+--------
+Unidentified

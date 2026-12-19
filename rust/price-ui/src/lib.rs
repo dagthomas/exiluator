@@ -87,6 +87,7 @@ pub fn run(args: Vec<String>) -> Result<()> {
     let port = port_from(args.iter().cloned())?;
     icons::PORT.store(port, std::sync::atomic::Ordering::Relaxed);
     let client = trade::Client::new(port)?;
+    let craft_client = client.clone();
     let (tx, rx) = async_channel::unbounded();
     let (craft_tx, craft_rx) = async_channel::unbounded();
     demo(&args, "--demo=", &tx, bus::Incoming::PriceCheck)?;
@@ -141,7 +142,7 @@ pub fn run(args: Vec<String>) -> Result<()> {
                     hwnd.make_overlay();
                     hwnd.hide();
                 }
-                cx.new(|cx| craft_window::CraftWindow::new(hwnd, craft_rx, cx))
+                cx.new(|cx| craft_window::CraftWindow::new(hwnd, craft_client, craft_rx, cx))
             },
         )
         .detach();

@@ -32,7 +32,6 @@ const CATEGORY_TO_TRADE_ID: &[&str] = &[
     cat::RING,
     cat::RUNE_DAGGER,
     cat::SCEPTRE,
-    cat::SHIELD,
     cat::TOWER_SHIELD,
     cat::TARGE,
     cat::CREST_SHIELD,
@@ -284,8 +283,12 @@ pub fn create_filters(data: &Data, item: &Js, opts: &Js, exact: bool) -> R<Js> {
             "searchExact",
             base_type_search(opts, &info, &info)?,
         );
-        if category.truthy() && one_of(&category, CATEGORY_TO_TRADE_ID) {
-            let mut disabled = exact;
+        let mut disabled = exact;
+        if ref_name.is("Trarthan Cannon") {
+            let mut relaxed = base_type_search(opts, &info, &info)?;
+            relaxed.set("disabled", Js::Bool(disabled))?;
+            set(&mut filters, "searchRelaxed", relaxed);
+        } else if category.truthy() && one_of(&category, CATEGORY_TO_TRADE_ID) {
             if category.is(cat::CLUSTER_JEWEL)
                 || category.is(cat::CHARM)
                 || category.is(cat::SANCTUM_RELIC)
@@ -389,21 +392,16 @@ pub fn create_filters(data: &Data, item: &Js, opts: &Js, exact: bool) -> R<Js> {
         );
     }
 
-    if for_adorned_jewel {
-        set(
-            &mut filters,
-            "rarity",
-            jsobj! { "value" => "magic", "disabled" => false },
-        );
-    } else if exact
-        && item_rarity.is(rarity::MAGIC)
-        && !one_of(&category, CONSUMABLE_CRAFTABLE_ITEM)
-        && !one_of(&category, MAGIC_ONLY_OR_UNIQUE_ITEM)
+    if for_adorned_jewel
+        || (exact
+            && item_rarity.is(rarity::MAGIC)
+            && !one_of(&category, CONSUMABLE_CRAFTABLE_ITEM)
+            && !one_of(&category, MAGIC_ONLY_OR_UNIQUE_ITEM))
     {
         set(
             &mut filters,
             "rarity",
-            jsobj! { "value" => "magic", "disabled" => true },
+            jsobj! { "value" => "magic", "disabled" => false },
         );
     } else if item_rarity.is(rarity::NORMAL) && !ref_name.is("Idol of Estazunti") && exact {
         // Since chance orbs only work on normal items
@@ -560,7 +558,7 @@ pub fn create_filters(data: &Data, item: &Js, opts: &Js, exact: bool) -> R<Js> {
             "veiled",
             jsobj! {
                 "statRefs" => stat_refs,
-                "veiledCount" => veiled_count,
+                "value" => veiled_count,
                 "disabled" => !item_rarity.is(rarity::UNIQUE),
             },
         );

@@ -14,7 +14,6 @@ pub const CAT_HELMET: &str = "Helmet";
 pub const CAT_BODY_ARMOUR: &str = "Body Armour";
 pub const CAT_GLOVES: &str = "Gloves";
 pub const CAT_BOOTS: &str = "Boots";
-pub const CAT_SHIELD: &str = "Shield";
 pub const CAT_AMULET: &str = "Amulet";
 pub const CAT_BELT: &str = "Belt";
 pub const CAT_RING: &str = "Ring";
@@ -55,9 +54,9 @@ pub const CAT_MAP_FRAGMENT: &str = "MapFragment";
 pub const CAT_TALISMAN: &str = "Talisman";
 pub const CAT_WOMBGIFT: &str = "BrequelFruit";
 pub const CAT_TRAP: &str = "TrapTool";
-pub const CAT_TOWER_SHIELD: &str = "Tower Shield";
+pub const CAT_TOWER_SHIELD: &str = "Shield";
 pub const CAT_TARGE: &str = "Targe";
-pub const CAT_CREST_SHIELD: &str = "Crest Shield";
+pub const CAT_CREST_SHIELD: &str = "CrestShield";
 
 /// `WEAPON_ONE_HANDED_MELEE`
 pub const WEAPON_ONE_HANDED_MELEE: &[&str] = &[
@@ -108,7 +107,6 @@ pub fn is_armour(category: &str) -> bool {
             | CAT_BOOTS
             | CAT_GLOVES
             | CAT_HELMET
-            | CAT_SHIELD
             | CAT_FOCUS
             | CAT_BUCKLER
             | CAT_TOWER_SHIELD
@@ -120,7 +118,7 @@ pub fn is_armour(category: &str) -> bool {
 /// `isArmourOrWeaponOrCaster`
 pub fn armour_or_weapon_or_caster(category: Option<&str>) -> Option<&'static str> {
     match category? {
-        CAT_BODY_ARMOUR | CAT_BOOTS | CAT_GLOVES | CAT_HELMET | CAT_SHIELD | CAT_FOCUS
+        CAT_BODY_ARMOUR | CAT_BOOTS | CAT_GLOVES | CAT_HELMET | CAT_FOCUS
         | CAT_BUCKLER | CAT_TOWER_SHIELD | CAT_TARGE | CAT_CREST_SHIELD => Some("armour"),
         CAT_ONE_HANDED_AXE | CAT_ONE_HANDED_MACE | CAT_ONE_HANDED_SWORD | CAT_QUIVER | CAT_CLAW
         | CAT_DAGGER | CAT_SCEPTRE | CAT_TWO_HANDED_AXE | CAT_TWO_HANDED_MACE

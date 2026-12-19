@@ -82,6 +82,7 @@ fn presets(data: &Data, item: &Js, opts: &Js) -> R<Js> {
                 cat::RELIC,
                 cat::SANCTUM_RELIC,
                 cat::TINCTURE,
+                cat::MAP,
                 cat::MEMORY_LINE,
                 cat::INVITATION,
                 cat::HEIST_CONTRACT,

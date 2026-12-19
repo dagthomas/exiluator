@@ -1,37 +1,23 @@
-Item Class: Bows
-Rarity: Rare
-Oblivion Branch
-Obliterator Bow
+Item Class: Charms
+Rarity: Magic
+Sprouting Silver Charm of the Bountiful
 --------
-Quality: +20% (augmented)
-Physical Damage: 288-534 (augmented)
-Fire Damage: 47-92 (fire)
-Critical Hit Chance: 8.45% (augmented)
-Attacks per Second: 1.27 (augmented)
+Quality: +14% (augmented)
+Lasts 3.40 (augmented) Seconds
+Consumes 20 of 60 (augmented) Charges on use
+Currently has 0 Charges
+Your speed is unaffected by Slows
 --------
-Requires: Level 78, 163 Dex
---------
-Sockets: S S S
+Requires: Level 37
 --------
 Item Level: 80
 --------
-38% increased Physical Damage (rune)
-Bow Attacks fire an additional Arrow (rune)
---------
 { Implicit Modifier }
-50% reduced Projectile Range
+Used when you are affected by a Slow — Unscalable Value
 --------
-{ Prefix Modifier "Cruel" (Tier: 3) — Damage, Physical, Attack }
-151(135-154)% increased Physical Damage
-{ Desecrated Prefix Modifier "Razor-sharp" (Tier: 3) — Damage, Physical, Attack }
-Adds 21(16-24) to 39(28-42) Physical Damage
-{ Prefix Modifier "Blasting" (Tier: 3) — Damage, Elemental, Fire, Attack }
-Adds 47(47-59) to 92(74-97) Fire Damage
-{ Suffix Modifier "of Renown" (Tier: 2) — Attack, Speed }
-15(14-16)% increased Attack Speed
-{ Suffix Modifier "of the Vampire" (Tier: 1) — Life, Physical, Attack }
-Leeches 9.6(9-9.9)% of Physical Damage as Life
-{ Crafted Suffix Modifier "of Calamity" (Tier: 3) — Attack, Critical }
-+3.45(3.11-3.8)% to Critical Hit Chance
+{ Prefix Modifier "Sprouting" (Tier: 5) — Charm, Life }
+Recover 106(96-130) Life when Used
+{ Suffix Modifier "of the Bountiful" (Tier: 3) }
+51(47-54)% increased Charges
 --------
-Corrupted
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.

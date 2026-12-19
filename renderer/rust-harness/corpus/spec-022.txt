@@ -1,44 +1,28 @@
-Item Class: Crossbows
+Item Class: Amulets
 Rarity: Rare
-Storm Core
-Gemini Crossbow
+Brood Locket
+Gold Amulet
 --------
-Quality: +20% (augmented)
-Physical Damage: 74-231 (augmented)
-Lightning Damage: 10-273 (lightning)
-Critical Hit Chance: 5.00%
-Attacks per Second: 1.89 (augmented)
-Reload Time: 0.93 (augmented)
+Requires: Level 60
 --------
-Requires: Level 78, 89 Str, 89 Dex
+Item Level: 81
 --------
-Sockets: S S
+Allocates Cooked (enchant)
 --------
-Item Level: 80
+{ Implicit Modifier }
+18(12-20)% increased Rarity of Items found
 --------
-45% increased Elemental Damage with Attacks (enchant)
---------
-18% increased Physical Damage (rune)
-Gain 30 Mana per enemy killed (rune)
---------
-{ Implicit Modifier — Attack }
-Loads an additional bolt
---------
-Grants Skill: Level 18 Cackling Companions
---------
-{ Fractured Prefix Modifier "Electrocuting" (Tier: 2) — Damage, Elemental, Lightning, Attack }
-Adds 10(1-16) to 273(239-300) Lightning Damage
-{ Prefix Modifier "Razor-sharp" (Tier: 3) — Damage, Physical, Attack }
-Adds 24(23-35) to 51(39-59) Physical Damage
-{ Prefix Modifier "Overpowering" (Tier: 2) — Damage, Elemental, Attack }
-109(100-119)% increased Elemental Damage with Attacks
-{ Suffix Modifier "of the Drought" (Tier: 1) — Mana, Physical, Attack }
-Leeches 7.59(7-7.9)% of Physical Damage as Mana
-{ Desecrated Suffix Modifier "of Siphoning" (Tier: 3) — Mana }
-Gain 21(21-27) Mana per enemy killed
-{ Suffix Modifier "of Acclaim" (Tier: 1) — Attack, Speed }
-18(17-19)% increased Attack Speed
---------
-Corrupted
+{ Prefix Modifier "Lady's" (Tier: 5) }
++30(30-33) to Spirit
+{ Prefix Modifier "Gentian" (Tier: 6) — Mana }
++90(90-104) to maximum Mana
+{ Prefix Modifier "Incanter's" (Tier: 1) — Damage, Caster }
+29(27-30)% increased Spell Damage
+{ Fractured Suffix Modifier "of the Ice" (Tier: 2) — Elemental, Cold, Resistance }
++37(36-40)% to Cold Resistance
+{ Suffix Modifier "of the Sorcerer" (Tier: 1) — Caster, Gem }
++3 to Level of all Spell Skills
+{ Desecrated Suffix Modifier "of Amanamu" (Tier: 1) — Elemental, Fire, Chaos, Resistance }
++17(13-17)% to Fire and Chaos Resistances
 --------
 Fractured Item

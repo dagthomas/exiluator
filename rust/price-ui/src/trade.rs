@@ -15,6 +15,9 @@ const PER_FETCH: usize = 10;
 #[derive(Debug, Clone, Default)]
 pub struct Rates {
     divines: std::collections::HashMap<String, f64>,
+    /// Every exchange item (currency, omens, bones, essences, runes…) in divines, by its
+    /// name in lower case.
+    named: std::collections::HashMap<String, f64>,
 }
 
 impl Rates {
@@ -28,6 +31,20 @@ impl Rates {
         self.divines.get(currency).filter(|&&v| v > 0.).map(|v| divines / v)
     }
 
+    /// One of the item named `name` (as the game names it), in divines.
+    pub fn named(&self, name: &str) -> Option<f64> {
+        self.named.get(&name.to_lowercase()).copied()
+    }
+
+    /// `divines` as the window shows a price: in exalted orbs under a divine, else in
+    /// divines. `None` without the exalted rate.
+    pub fn price(&self, divines: f64) -> Option<(f64, &'static str)> {
+        if divines >= 1. {
+            return Some((divines, "div"));
+        }
+        Some((self.from_divines(divines, "exalted")?, "ex"))
+    }
+
     /// How many of `currency` a divine buys.
     pub fn per_divine(&self, currency: &str) -> Option<f64> {
         self.from_divines(1., currency)
@@ -37,7 +54,17 @@ impl Rates {
     /// a divine buys; the currency overview gives every other currency in divines.
     pub fn parse(json: &Value) -> Rates {
         let mut divines = std::collections::HashMap::new();
+        let mut named = std::collections::HashMap::new();
         for overview in json["itemOverviews"].as_array().into_iter().flatten() {
+            // Exchange items have an id; uniques (many of a name) have none.
+            for line in overview["lines"].as_array().into_iter().flatten() {
+                if let (Some(_), Some(name), Some(value)) =
+                    (line["id"].as_str(), line["name"].as_str(), line["primaryValue"].as_f64())
+                    && value > 0.
+                {
+                    named.insert(name.to_lowercase(), value);
+                }
+            }
             if overview["type"] != "Currency" {
                 continue;
             }
@@ -55,7 +82,14 @@ impl Rates {
             }
         }
         divines.insert("divine".into(), 1.);
-        Rates { divines }
+        named.insert("divine orb".into(), 1.);
+        if let Some(ex) = divines.get("exalted") {
+            named.insert("exalted orb".into(), *ex);
+        }
+        if let Some(chaos) = divines.get("chaos") {
+            named.insert("chaos orb".into(), *chaos);
+        }
+        Rates { divines, named }
     }
 }
 
@@ -353,6 +387,23 @@ mod tests {
         assert_eq!(rates.to_divines(200., "alch"), Some(1.));
         assert_eq!(rates.to_divines(1., "x"), None);
         assert_eq!(rates.from_divines(3., "divine"), Some(3.));
+    }
+
+    #[test]
+    fn exchange_items_by_name() {
+        let json: Value = serde_json::from_str(
+            r#"{"core":{"rates":{"exalted":200,"chaos":25},"primary":"divine"},
+                "itemOverviews":[{"type":"Ritual","lines":[{"id":"omen-of-light","name":"Omen of Light","primaryValue":0.5}]},
+                                 {"type":"UniqueArmours","lines":[{"name":"Mageblood","primaryValue":900}]}]}"#,
+        )
+        .unwrap();
+        let rates = Rates::parse(&json);
+        assert_eq!(rates.named("omen of LIGHT"), Some(0.5));
+        assert_eq!(rates.named("Exalted Orb"), Some(1. / 200.));
+        // Uniques are many items to a name: left out.
+        assert_eq!(rates.named("Mageblood"), None);
+        assert_eq!(rates.price(0.5), Some((100., "ex")));
+        assert_eq!(rates.price(2.), Some((2., "div")));
     }
 
     #[test]

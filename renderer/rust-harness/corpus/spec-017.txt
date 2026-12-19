@@ -3,6 +3,7 @@ Rarity: Rare
 Blasted Control
 Waystone (Tier 16)
 --------
+Monster Level: 80
 Revives Available: 0 (augmented)
 Pack Size: +20% (augmented)
 Magic Monsters: +30% (augmented)

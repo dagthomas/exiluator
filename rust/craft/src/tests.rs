@@ -364,3 +364,19 @@ fn grade_buttons_name_the_item() {
     assert_eq!(Currency::Desecrate.grade_items(Grade::Gnawed, Some("Ring")), ["Gnawed Collarbone"]);
     assert_eq!(Currency::Desecrate.grades_for(Some("Jewel")).len(), 1);
 }
+
+#[test]
+fn lord_omens_follow_the_lords_in_the_items_pool() {
+    // A Rare ring with room on both sides.
+    let rare = FULL_RING.split("{ Fractured").next().unwrap().to_owned();
+    let a = Analysis::new(&rare).unwrap();
+    let offered: Vec<&str> = a.omens(Currency::Desecrate).into_iter().map(|(name, _)| name).collect();
+    assert!(offered.iter().any(|n| crate::currency::omen_lord(n).is_some()), "{offered:?}");
+    // Every lord omen offered gives only its lord's modifiers, and there are some.
+    for name in offered.iter().filter(|n| crate::currency::omen_lord(n).is_some()) {
+        let lord = crate::currency::omen_lord(name).unwrap();
+        let out = a.apply(Currency::Desecrate, Grade::Preserved, &[(*name).to_owned()]);
+        let mut families = out.prefixes.iter().flatten().chain(out.suffixes.iter().flatten());
+        assert!(families.clone().count() > 0 && families.all(|f| f.lord.as_deref() == Some(lord)), "{name} {:?}", out.error);
+    }
+}

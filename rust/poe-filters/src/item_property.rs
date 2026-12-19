@@ -1,5 +1,5 @@
 //! `filters/pseudo/item-property.ts`.
-use crate::common::{ARMOUR, F, WEAPON, cat, fget, fset, one_of, ty};
+use crate::common::{ARMOUR, F, WEAPON, cat, fget, fset, one_of, rarity, ty};
 use crate::js::{Js, Obj, R};
 use crate::modifiers::{
     PropBounds, QUALITY_ARMOUR, QUALITY_ENERGY_SHIELD, QUALITY_EVASION, QUALITY_PHYSICAL_DAMAGE,
@@ -15,9 +15,6 @@ pub fn filter_item_prop(ctx: &mut Ctx) -> R<()> {
     }
     if one_of(&category, WEAPON) {
         weapon_props(ctx)?;
-    }
-    if category.is(cat::MAP) {
-        map_props(ctx)?;
     }
     Ok(())
 }
@@ -405,8 +402,13 @@ fn weapon_props(ctx: &mut Ctx) -> R<()> {
     Ok(())
 }
 
-fn map_props(ctx: &mut Ctx) -> R<()> {
+/// `mapProps(ctx)` of `filters/pseudo/maps.ts`: the waystone's own figures, and its
+/// modifier count when it has eight or more.
+pub fn map_props(ctx: &mut Ctx) -> R<()> {
     let item = ctx.item.clone();
+    if !item.get("category")?.is(cat::MAP) || item.get("rarity")?.is(rarity::UNIQUE) {
+        return Ok(());
+    }
 
     if let Some(total) = prop(&item, "mapRevives")? {
         let revives = calc_prop_bounds(total, &NO_STATS, &item, false)?;
@@ -469,6 +471,28 @@ fn map_props(ctx: &mut Ctx) -> R<()> {
             let bounds = calc_prop_bounds(total, &NO_STATS, &item, false)?;
             push_bounds(ctx, stat_ref, trade_id, bounds, true)?;
         }
+    }
+
+    // for 8 mod maps
+    let mut explicit_mods = 0.0;
+    for m in item.get("newMods")?.list("item.newMods", "filter")? {
+        let mod_type = m.path(&["info", "type"])?;
+        if mod_type.is(ty::EXPLICIT) || mod_type.is(ty::FRACTURED) {
+            explicit_mods += 1.0;
+        }
+    }
+    if explicit_mods >= 8.0 {
+        let filter = no_source_pseudo_to_filter(
+            ctx.data,
+            &item,
+            ctx.data.pseudo_stat_by_ref("# Modifiers")?,
+            jsobj! { "min" => 0.0, "max" => 9.0, "value" => explicit_mods },
+            None,
+            Some(false),
+            None,
+            0.0,
+        )?;
+        ctx.filters.push(filter);
     }
     Ok(())
 }
@@ -552,38 +576,24 @@ fn push_bounds(
 
 /// `propToFilter(opts, ctx)`.
 pub fn prop_to_filter(ctx: &Ctx, opts: Prop) -> R<F> {
-    let dp = opts.dp.unwrap_or(Js::Bool(false));
     let matcher = jsobj! { "string" => opts.stat_ref };
     let stat = jsobj! {
         "ref" => opts.stat_ref,
-        "matchers" => vec![matcher.clone()],
+        "matchers" => vec![matcher],
         "trade" => jsobj! { "ids" => jsobj! { "pseudo" => vec![Js::from(opts.trade_id)] } },
         "better" => 1.0,
-        "dp" => dp.clone(),
+        "dp" => opts.dp.clone().unwrap_or(Js::Bool(false)),
     };
-    let mut source_roll = obj! { "dp" => dp, "unscalable" => false };
-    if let Js::Obj(roll) = &opts.roll {
-        for (key, value) in roll.iter() {
-            source_roll.insert(key.clone(), value.clone());
-        }
-    }
-    let calc = jsobj! {
-        "stat" => stat.clone(),
-        "type" => ty::PSEUDO,
-        "sources" => vec![jsobj! {
-            "modifier" => jsobj! {
-                "info" => jsobj! { "type" => ty::PSEUDO, "tags" => Vec::new() },
-                "stats" => Vec::new(),
-            },
-            "stat" => jsobj! {
-                "stat" => stat,
-                "translation" => matcher,
-                "roll" => source_roll,
-            },
-            "contributes" => opts.roll,
-        }],
-    };
-    let filter = calculated_stat_to_filter(ctx.data, &calc, ctx.search_in_range, &ctx.item, true)?;
+    let filter = no_source_pseudo_to_filter(
+        ctx.data,
+        &ctx.item,
+        stat,
+        opts.roll,
+        opts.dp,
+        opts.disabled,
+        opts.hidden,
+        ctx.search_in_range,
+    )?;
 
     fset(&filter, "tag", ty::PROPERTY);
     fset(&filter, "sources", opts.sources);
@@ -595,6 +605,60 @@ pub fn prop_to_filter(ctx: &Ctx, opts: Prop) -> R<F> {
     }
     if let Some(option) = opts.option {
         fset(&filter, "option", option);
+    }
+
+    Ok(filter)
+}
+
+/// `noSourcePseudoToFilter(opts, ctx)`: a pseudo filter of `pseudo` with `roll` (a
+/// `StatRoll`, or undefined), and no sources of its own.
+#[allow(clippy::too_many_arguments)]
+pub fn no_source_pseudo_to_filter(
+    data: &crate::data::Data,
+    item: &Js,
+    pseudo: Js,
+    roll: Js,
+    dp: Option<Js>,
+    disabled: Option<bool>,
+    hidden: Option<&'static str>,
+    search_in_range: f64,
+) -> R<F> {
+    let source_roll = if roll.truthy() {
+        let mut source_roll = obj! { "dp" => dp.unwrap_or(Js::Bool(false)), "unscalable" => false };
+        if let Js::Obj(roll) = &roll {
+            for (key, value) in roll.iter() {
+                source_roll.insert(key.clone(), value.clone());
+            }
+        }
+        Js::Obj(source_roll.into())
+    } else {
+        Js::Undef
+    };
+    let translation = pseudo.get("matchers")?.get("0")?;
+    let calc = jsobj! {
+        "stat" => pseudo.clone(),
+        "type" => ty::PSEUDO,
+        "sources" => vec![jsobj! {
+            "modifier" => jsobj! {
+                "info" => jsobj! { "type" => ty::PSEUDO, "tags" => Vec::new() },
+                "stats" => Vec::new(),
+            },
+            "stat" => jsobj! {
+                "stat" => pseudo,
+                "translation" => translation,
+                "roll" => source_roll,
+            },
+            "contributes" => roll,
+        }],
+    };
+    let filter = calculated_stat_to_filter(data, &calc, search_in_range, item, true)?;
+
+    fset(&filter, "sources", Vec::<Js>::new());
+    if let Some(disabled) = disabled {
+        fset(&filter, "disabled", disabled);
+    }
+    if let Some(hidden) = hidden {
+        fset(&filter, "hidden", hidden);
     }
 
     Ok(filter)

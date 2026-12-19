@@ -307,6 +307,13 @@ impl Analysis {
             .omens()
             .iter()
             .filter(|name| self.data.omens.contains_key(**name) && currency::omen_fits(currency, name, self.class.as_deref()))
+            // A lord's omen only where that lord has a modifier this item can take.
+            .filter(|name| {
+                currency::omen_lord(name).is_none_or(|lord| {
+                    let pool = &self.desecrated;
+                    pool.prefixes.iter().chain(&pool.suffixes).any(|f| f.lord.as_deref() == Some(lord))
+                })
+            })
             .map(|name| {
                 let effect = self.data.omens[*name].as_str();
                 let effect = effect.strip_prefix("While this item is active in your inventory").unwrap_or(effect);

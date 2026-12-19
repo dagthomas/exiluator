@@ -20,7 +20,7 @@ Item Level: 81
 50% reduced Projectile Range
 --------
 { Prefix Modifier "Flaring" (Tier: 1) — Damage, Physical, Attack }
-Adds 32(26-39) to 59(44-66) Physical Damage
+Adds 32(26-39) to 59(44-66) Physical Damage (fractured)
 
 { Prefix Modifier "Bloodthirsty" (Tier: 4) — Damage, Physical, Attack }
 134(110-134)% increased Physical Damage

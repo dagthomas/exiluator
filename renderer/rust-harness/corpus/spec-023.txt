@@ -1,27 +1,44 @@
-Item Class: Sceptres
+Item Class: Crossbows
 Rarity: Rare
-Skull Song
-Shrine Sceptre
+Storm Core
+Gemini Crossbow
 --------
-Spirit: 152 (augmented)
+Quality: +20% (augmented)
+Physical Damage: 74-231 (augmented)
+Lightning Damage: 10-273 (lightning)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.89 (augmented)
+Reload Time: 0.93 (augmented)
 --------
-Requires: Level 72, 39 Str, 98 Int
+Requires: Level 78, 89 Str, 89 Dex
 --------
-Sockets: S
+Sockets: S S
 --------
-Item Level: 79
+Item Level: 80
 --------
-Grants Skill: Level 17 Purity of Lightning
+45% increased Elemental Damage with Attacks (enchant)
 --------
-{ Prefix Modifier "Duke's" (Tier: 3) }
-52(51-55)% increased Spirit
-{ Prefix Modifier "Arcing" (Tier: 4) — Damage, Elemental, Lightning, Attack }
-Allies in your Presence deal 2(1-2) to 34(33-40) added Attack Lightning Damage
-{ Prefix Modifier "Opalescent" (Tier: 5) — Mana }
-+83(80-89) to maximum Mana
-{ Suffix Modifier "of Excitement" (Tier: 6) — Mana }
-18(10-19)% increased Mana Regeneration Rate
-{ Suffix Modifier "of the Tutor" (Tier: 5) — Life, Minion }
-Minions have 28(26-30)% increased maximum Life
-{ Suffix Modifier "of the Sage" (Tier: 3) — Attribute }
-+27(25-27) to Intelligence
+18% increased Physical Damage (rune)
+Gain 30 Mana per enemy killed (rune)
+--------
+{ Implicit Modifier — Attack }
+Loads an additional bolt
+--------
+Grants Skill: Level 18 Cackling Companions
+--------
+{ Fractured Prefix Modifier "Electrocuting" (Tier: 2) — Damage, Elemental, Lightning, Attack }
+Adds 10(1-16) to 273(239-300) Lightning Damage
+{ Prefix Modifier "Razor-sharp" (Tier: 3) — Damage, Physical, Attack }
+Adds 24(23-35) to 51(39-59) Physical Damage
+{ Prefix Modifier "Overpowering" (Tier: 2) — Damage, Elemental, Attack }
+109(100-119)% increased Elemental Damage with Attacks
+{ Suffix Modifier "of the Drought" (Tier: 1) — Mana, Physical, Attack }
+Leeches 7.59(7-7.9)% of Physical Damage as Mana
+{ Desecrated Suffix Modifier "of Siphoning" (Tier: 3) — Mana }
+Gain 21(21-27) Mana per enemy killed
+{ Suffix Modifier "of Acclaim" (Tier: 1) — Attack, Speed }
+18(17-19)% increased Attack Speed
+--------
+Corrupted
+--------
+Fractured Item

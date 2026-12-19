@@ -117,10 +117,21 @@ impl Logic {
         if presets.is_empty() {
             return Err(anyhow!("no search for this item"));
         }
+        let own_rarity = own_rarity(&item);
         for preset in &mut presets {
             if let Some(stats) = preset["stats"].as_array_mut() {
                 stats.iter_mut().for_each(|stat| round_min(&mut stat["roll"]));
-                select_affixes(stats);
+                // Waystones search by their map properties, as the presets set them.
+                if item["category"] != "Map" {
+                    select_affixes(stats);
+                }
+            }
+            // Magic against magic, rare against rare: a magic item's two modifiers are
+            // worth something else on a rare, which has room for four more.
+            if let Some(own) = own_rarity
+                && preset["filters"]["rarity"].is_object()
+            {
+                preset["filters"]["rarity"] = json!({ "value": own, "disabled": false });
             }
         }
         let active_id = created.get("active").and_then(Value::as_str).unwrap_or_default();
@@ -207,10 +218,13 @@ fn from_generation(stat: &Value, generation: &str) -> bool {
 }
 
 /// The search starts on every prefix and one suffix (the best rolled, within its tier) of
-/// the item's explicit stats. A stat that comes from a prefix and a suffix counts as a
-/// prefix. Stats that come from neither keep what the presets gave them.
+/// the item's explicit stats, and of the pseudo totals they go into (total life, total
+/// resistances…). A stat that comes from a prefix and a suffix counts as a prefix. Stats
+/// that come from neither keep what the presets gave them.
 fn select_affixes(stats: &mut [Value]) {
-    let shown = |s: &Value| s["tag"] == "explicit" && s.get("hidden").is_none_or(Value::is_null);
+    let shown = |s: &Value| {
+        (s["tag"] == "explicit" || s["tag"] == "pseudo") && s.get("hidden").is_none_or(Value::is_null)
+    };
     let mut best_suffix: Option<(usize, f64)> = None;
     for (i, stat) in stats.iter().enumerate() {
         if !shown(stat) || from_generation(stat, "prefix") || !from_generation(stat, "suffix") {
@@ -230,6 +244,16 @@ fn select_affixes(stats: &mut [Value]) {
         } else if from_generation(stat, "suffix") {
             stat["disabled"] = Value::Bool(best_suffix.map(|(b, _)| b) != Some(i));
         }
+    }
+}
+
+/// The trade site's rarity option for the item's own rarity, when the search can keep to
+/// it: magic and rare items.
+fn own_rarity(item: &Value) -> Option<&'static str> {
+    match item["rarity"].as_str()? {
+        "Magic" => Some("magic"),
+        "Rare" => Some("rare"),
+        _ => None,
     }
 }
 
@@ -354,6 +378,29 @@ impl Checked {
         self.item["info"]["tradeTag"].as_str()
     }
 
+    /// The rarity the search keeps to: `Some((option, on))` when the item has a rarity
+    /// filter, `on` false when it searches every rarity but unique.
+    pub fn rarity_filter(&self) -> Option<(String, bool)> {
+        let filter = self.preset()["filters"].get("rarity").filter(|f| f.is_object())?;
+        let value = filter["value"].as_str().unwrap_or("nonunique").to_owned();
+        let on = !filter["disabled"].as_bool().unwrap_or(false) && value != "nonunique";
+        Some((value, on))
+    }
+
+    /// Switches between the item's own rarity and any rarity but unique.
+    pub fn toggle_rarity(&mut self) {
+        let own = own_rarity(&self.item);
+        let filter = &mut self.presets[self.active]["filters"]["rarity"];
+        if !filter.is_object() {
+            return;
+        }
+        let on = !filter["disabled"].as_bool().unwrap_or(false) && filter["value"] != "nonunique";
+        *filter = match (on, own) {
+            (true, _) | (false, None) => json!({ "value": "nonunique", "disabled": false }),
+            (false, Some(own)) => json!({ "value": own, "disabled": false }),
+        };
+    }
+
     pub fn rarity(&self) -> &str {
         self.item["rarity"].as_str().unwrap_or_default()
     }
@@ -387,6 +434,45 @@ mod tests {
             presets: vec![json!({ "filters": {}, "stats": [{ "text": "#", "disabled": true, "roll": roll }] })],
             active: 0,
         }
+    }
+
+    /// An advanced copy starts on every prefix and the best suffix, and on the item's own
+    /// rarity.
+    #[test]
+    fn advanced_copy_starts_on_prefixes_one_suffix_and_own_rarity() {
+        let read = |p: &str| std::fs::read_to_string(format!("{}/../../renderer/specs/data/{p}", env!("CARGO_MANIFEST_DIR"))).unwrap();
+        let logic = Logic::load(&read("stats.json"), &read("items.json")).unwrap();
+        let text = "Item Class: Rings\nRarity: Rare\nRapture Loop\nRuby Ring\n--------\nRequires: Level 40\n--------\nItem Level: 80\n--------\n\
+{ Implicit Modifier }\n+25(20-30)% to Fire Resistance (implicit)\n--------\n\
+{ Prefix Modifier \"Hale\" (Tier: 6) — Life }\n+45(40-59) to maximum Life\n\
+{ Prefix Modifier \"Glinting\" (Tier: 7) — Damage, Physical, Attack }\nAdds 2(1-2) to 4(3-5) Physical Damage to Attacks\n\
+{ Suffix Modifier \"of the Lynx\" (Tier: 5) — Attribute }\n+12(9-12) to Dexterity\n\
+{ Suffix Modifier \"of the Seal\" (Tier: 6) — Elemental, Cold, Resistance }\n+16(16-20)% to Cold Resistance\n";
+        let checked = logic.check(text, "Standard").unwrap();
+        let rows = checked.stat_rows();
+        let on = |needle: &str| rows.iter().find(|(_, r)| r.text.contains(needle)).map(|(_, r)| r.enabled);
+        let all = || rows.iter().map(|(_, r)| (r.text.clone(), r.enabled)).collect::<Vec<_>>();
+        assert_eq!(on("maximum Life"), Some(true), "{:?}", all());
+        assert_eq!(on("Physical Damage"), Some(true));
+        // The suffixes, as pseudo totals: Dexterity at the top of its tier, the resistances
+        // lower.
+        assert_eq!(on("Dexterity"), Some(true), "{:?}", all());
+        assert_eq!(on("Elemental Resistance"), Some(false), "{:?}", all());
+        assert_eq!(checked.rarity_filter(), Some(("rare".into(), true)));
+    }
+
+    #[test]
+    fn rarity_starts_on_the_items_own_and_toggles_to_any() {
+        let mut checked = Checked {
+            item: json!({ "rarity": "Magic" }),
+            presets: vec![json!({ "filters": { "rarity": { "value": "magic", "disabled": false } }, "stats": [] })],
+            active: 0,
+        };
+        assert_eq!(checked.rarity_filter(), Some(("magic".into(), true)));
+        checked.toggle_rarity();
+        assert_eq!(checked.rarity_filter(), Some(("nonunique".into(), false)));
+        checked.toggle_rarity();
+        assert_eq!(checked.rarity_filter(), Some(("magic".into(), true)));
     }
 
     #[test]

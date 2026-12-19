@@ -1,4 +1,4 @@
-Item Class: Shields
+Item Class: Targes
 Rarity: Normal
 Polished Targe
 --------
