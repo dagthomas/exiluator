@@ -5,8 +5,11 @@ A Path of Exile 2 overlay for price checking and crafting. It's a fork of
 [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade)). The Electron main process
 is replaced by a Rust app, with native price and craft windows.
 
-- **Download:** [exiluator.exe](https://github.com/dagthomas/exiluator/releases/latest/download/exiluator.exe)
-  (Windows). It updates itself.
+- **Download for Windows** (free), either way:
+  - [Microsoft Store](https://apps.microsoft.com/detail/9PB0MV2G4DDR): signed by Microsoft and
+    updated through the Store.
+  - [exiluator.exe](https://github.com/dagthomas/exiluator/releases/latest/download/exiluator.exe):
+    gets new versions first, and updates itself.
 - **Craft check in the browser:** [poe.dagthom.as](https://poe.dagthom.as)
 
 ## What it does
@@ -32,13 +35,23 @@ The default hotkeys are listed in Settings → Hotkeys, where you can change the
 
 ## Install
 
+**From the Microsoft Store:** get it from the
+[Store page](https://apps.microsoft.com/detail/9PB0MV2G4DDR), or run
+`winget install --id 9PB0MV2G4DDR --source msstore`. New versions come through the Store, usually
+some days after they're out here, because Microsoft reviews each one.
+
+**As a plain exe:**
+
 1. Download [exiluator.exe](https://github.com/dagthomas/exiluator/releases/latest/download/exiluator.exe)
    and put it in a folder of its own.
-2. Run it. It sits in the tray; press Shift+Space in game for the overlay and its settings.
+2. Run it.
 3. Updates come by themselves: the app checks a little after starting and then every six
    hours. When one is in place, the tray menu shows "Restart to update".
 
-Updates are signed: the app only takes an exe signed with the project's release key.
+   These updates are signed: the app only takes an exe signed with the project's release key.
+
+Either way, Exiluator sits in the tray. Press Shift+Space in game for the overlay and its
+settings.
 
 ## Building
 
